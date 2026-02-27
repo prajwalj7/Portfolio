@@ -1,0 +1,2070 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLSI Design & Verification Internship | 40 Days Program</title>
+    <meta name="description"
+        content="Join our 40 days VLSI internship. Master Verilog HDL, CMOS Logic, RTL Design, and FPGA Verification with industrial projects.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts: Montserrat & Open Sans -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FFC107;
+            --primary-hover: #E5AC00;
+            --bg-dark: #0A0E17;
+            --navy-blue: #0A0C2B;
+            --card-bg: rgba(26, 34, 52, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-white: #FFFFFF;
+            --text-gray: #B0B8C4;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Utilities --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-white);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-white);
+            transform: translateY(-3px);
+        }
+
+        .btn-navy {
+            background-color: #0A0C2B;
+            color: var(--text-white);
+            padding: 0.7rem 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-navy:hover {
+            background-color: #12164A;
+            transform: translateY(-2px);
+        }
+
+        .btn-navy-outline {
+            background-color: transparent;
+            color: #0A0C2B;
+            border: 2px solid #0A0C2B;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-navy-outline:hover {
+            background-color: #0A0C2B;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background-color: var(--navy-blue);
+            padding: 0.4rem 0;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #0A0C2B;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 1rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li a {
+            padding: 0.75rem 1.5rem;
+            color: #555 !important;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .nav-buttons .btn {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-buttons .btn-navy:first-child {
+            padding-left: 1.8rem;
+            padding-right: 1.8rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            padding: 6rem 0 8rem;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(100% 100% at 0% 0%, #0D1B3E 0%, #030712 100%);
+        }
+
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+        }
+
+        .es-hero-bg {
+            background: linear-gradient(rgba(13, 27, 62, 0.85), rgba(3, 7, 18, 0.95)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.1s linear;
+        }
+
+        /* Rotating circles */
+        .hero-background::after,
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .hero-background::after {
+            width: 600px;
+            height: 600px;
+            animation: rotate 60s linear infinite;
+        }
+
+        .hero-background::before {
+            width: 850px;
+            height: 850px;
+            animation: rotate 90s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translateY(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-50%) rotate(360deg);
+            }
+        }
+
+        .ai-watermark {
+            position: absolute;
+            bottom: 5%;
+            right: 10%;
+            font-size: 30rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .glow-effect {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.05) 0%, transparent 70%);
+            filter: blur(50px);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .badge span {
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary-color);
+        }
+
+        .description {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            min-width: 320px;
+            transition: var(--transition);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        .icon-box i {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .info-text h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-text p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- Stats Bar --- */
+        .stats-bar {
+            background: #fff;
+            padding: 1.5rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            margin-top: -5.5rem;
+            position: relative;
+            z-index: 20;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-icon {
+            font-size: 1.6rem;
+            color: #0d6efd;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 0.2rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Curriculum Roadmap --- */
+        .curriculum-roadmap {
+            background-color: #fff;
+            padding: 8rem 0;
+        }
+
+        .roadmap-container {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .roadmap-grid {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .roadmap-cta {
+            flex: 0 0 420px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .roadmap-card {
+            background: #fff;
+            border: 1px solid #E9ECEF;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .roadmap-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .roadmap-title-area {
+            flex: 1;
+        }
+
+        .roadmap-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--navy-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+
+        .week-label {
+            display: block;
+            color: #0d6efd;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .roadmap-title-area h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #000;
+        }
+
+        .module-desc {
+            color: #6c757d;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .roadmap-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .roadmap-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .roadmap-list li i {
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+
+        /* --- CTA Card within Roadmap --- */
+        .cta-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E9ECEF;
+            color: #333;
+        }
+
+        .cta-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .timer-item {
+            text-align: center;
+        }
+
+        .timer-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .timer-box {
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0d6efd;
+            border-radius: 12px;
+        }
+
+        /* Inquiry Form */
+        .inquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #E9ECEF;
+            background: #F8F9FA;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0d6efd;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+
+        .phone-input-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            border-radius: 10px;
+            padding: 0 0.8rem;
+        }
+
+        .country-code {
+            border: none;
+            background: none;
+            padding: 0.9rem 0;
+            width: 50px;
+            font-weight: 600;
+        }
+
+        .phone-input-group span {
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .phone-input-group input {
+            border: none;
+            background: none;
+            padding: 0.9rem 0;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-group>span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .radio-items {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #007bff;
+        }
+
+        .btn-advisor {
+            background-color: #0d6efd;
+            color: #fff;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-advisor:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .roadmap-container {
+                flex-direction: column;
+            }
+
+            .roadmap-cta {
+                flex: none;
+                width: 100%;
+                position: static;
+            }
+
+            .cta-card {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 5rem 0;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .info-card {
+                flex: none;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .roadmap-list {
+                grid-template-columns: 1fr;
+            }
+
+            .roadmap-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        /* --- Tech Stack --- */
+        .tech-stack-container {
+            background-color: #1a3ab2;
+            padding: 4rem;
+            border-radius: 24px;
+            margin-top: 6rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .tech-stack-container h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .tech-pill {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tech-pill:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* --- Responsive Roadmap --- */
+        @media (max-width: 768px) {
+            .tech-stack-container {
+                padding: 2rem;
+            }
+        }
+
+        /* --- Why Choose Section --- */
+        .why-choose {
+            background: radial-gradient(circle at 50% 50%, #1e4bd6 0%, #0d2a8c 100%);
+            padding: 8rem 0;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-white {
+            color: #fff !important;
+        }
+
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        .choose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .choose-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            transition: var(--transition);
+        }
+
+        .choose-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .choose-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #000;
+            font-size: 1.3rem;
+        }
+
+        .choose-icon i {
+            font-size: 1.6rem;
+        }
+
+        .choose-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .choose-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-section {
+            background: #f8f9fa;
+            padding: 8rem 0;
+        }
+
+        .pricing-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .popular-badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .popular-badge span {
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .original-price-tag {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .payment-note {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pricing-list li {
+            padding: 0.75rem 0;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-list li i {
+            color: #0d6efd;
+            font-size: 1.1rem;
+        }
+
+        .btn-pricing {
+            background: linear-gradient(135deg, #FFC107, #E5AC00);
+            color: #000;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .btn-pricing:hover {
+            background: linear-gradient(135deg, #E5AC00, #FFC107);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.4);
+        }
+
+        .cohort-info {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* --- Trust Stats --- */
+        .trust-stats {
+            background: #fff;
+            padding: 6rem 0;
+        }
+
+        .stats-wrapper {
+            display: flex;
+            justify-content: space-around;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* --- Final CTA --- */
+        .final-cta {
+            background: linear-gradient(135deg, #0A0E17, #1a3ab2);
+            padding: 8rem 0;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .final-cta h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .btn-large {
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+        }
+
+        .cta-enroll-btn {
+            background: #fff;
+            color: #333;
+            border: 2px solid #fff;
+            font-weight: 700;
+        }
+
+        .cta-enroll-btn:hover {
+            background: #0A0C2B;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- Compliances --- */
+        .compliances-section {
+            background: #fff;
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            max-width: 850px;
+            margin: 0 auto 5rem;
+        }
+
+        .compliances-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .compliances-container {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .cert-item {
+            text-align: center;
+        }
+
+        .cert-item img {
+            max-width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .cert-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- Request Bar --- */
+        .request-bar {
+            background: #0A0C2B;
+            padding: 1rem 0;
+        }
+
+        .bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-request {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-request:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+        }
+
+        .back-to-top {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        .wave-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(90deg, #0A0C2B, #1a3ab2);
+            opacity: 0.8;
+        }
+
+        .tech-pattern-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 50%),
+                linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 50%);
+            background-size: 100px 100px, 100px 100px;
+            opacity: 0.03;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .choose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 5rem 0;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .info-card {
+                flex: none;
+                width: 100%;
+            }
+
+            .choose-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    // In a real app, we'd toggle a class on nav-links
+                    // and have CSS handle the mobile menu display.
+                    alert('Mobile menu toggled!');
+                });
+            }
+
+            // Smooth reveal for animations
+            const faders = document.querySelectorAll('.fade-in-up');
+
+            const appearOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                // Many are already triggered by CSS animation, 
+                // but this is good for scroll-based reveals if needed.
+                appearOnScroll.observe(fader);
+            });
+
+            // Button interactions
+            const enrollBtn = document.querySelector('.btn-primary');
+            const downloadBtn = document.querySelector('.btn-secondary');
+
+            if (enrollBtn) {
+                enrollBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Enroll Now clicked');
+                    // Add a ripple effect or transition
+                    enrollBtn.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        enrollBtn.style.transform = '';
+                        alert('Thank you for your interest! Redirecting to enrollment page...');
+                    }, 200);
+                });
+            }
+
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Download Syllabus clicked');
+                    alert('Downloading syllabus... Please wait.');
+                });
+            }
+
+            // Scroll effect for header
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.padding = '0.5rem 0';
+                    header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+                } else {
+                    header.style.padding = '1rem 0';
+                    header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                }
+            });
+
+            // FAQ Accordion Toggle
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                if (question) {
+                    question.addEventListener('click', () => {
+                        const isActive = item.classList.contains('active');
+                        
+                        // Close all other items
+                        faqItems.forEach(i => i.classList.remove('active'));
+                        
+                        // Toggle current item
+                        if (!isActive) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+
+            // Back to Top Functionality
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Countdown Timer Logic
+            function updateCountdown() {
+                const targetDate = new Date("February 26, 2026 23:59:59").getTime();
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    document.getElementById("days").innerText = String(days).padStart(2, '0');
+                    document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                    document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                    document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+                } else {
+                    // If countdown is finished
+                    document.getElementById("days").innerText = "00";
+                    document.getElementById("hours").innerText = "00";
+                    document.getElementById("minutes").innerText = "00";
+                    document.getElementById("seconds").innerText = "00";
+                }
+            }
+
+            // Initial call and set interval
+            if (document.getElementById("days")) {
+                setInterval(updateCountdown, 1000);
+                updateCountdown();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <div class="contact-info">
+                    <span>For Whatsapp & Call : +91 8799488096</span>
+                </div>
+                <div class="course-info">
+                    <span>VLSI Training Program in Bangalore</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">IETM Level 4</a></li>
+                        <li><a href="#">CBT Development</a></li>
+                        <li><a href="#">AR/VR Solutions</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Internships <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html">AI Internship</a></li>
+                        <li><a href="embedded-systems.html">Embedded Systems</a></li>
+                        <li><a href="iot-internship.html">IoT Internship</a></li>
+                        <li><a href="vlsi-internship.html" class="active">VLSI Internship</a></li>
+                        <li><a href="python-fullstack.html">Python Full Stack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">All Courses <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html">Agentic AI</a></li>
+                        <li><a href="data-analytics.html">Data Analytics</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="data-science.html">Data Science</a></li>
+                        <li><a href="machine-learning.html">Machine Learning</a></li>
+                        <li><a href="python-fullstack.html">Python Fullstack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Gallery</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-navy">Register Now</a>
+                <a href="#" class="btn btn-navy">Login</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-background es-hero-bg">
+                <div class="circuit-pattern"></div>
+                <div class="glow-effect"></div>
+                <div class="ai-watermark">VLSI</div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="badge fade-in">
+                    <span>40 Days Intensive Internship</span>
+                </div>
+
+                <h1 class="fade-in-up">
+                    Master <span class="highlight">VLSI Design</span> <br>
+                    & Chip Verification
+                </h1>
+
+                <p class="description fade-in-up delay-1">
+                    Dive into the world of semiconductor design. Master Verilog HDL, RTL Design, CMOS Technology,
+                    and Physical Design flows with industrial standard EDA tools and hands-on FPGA labs.
+                </p>
+
+                <div class="cta-group fade-in-up delay-2">
+                    <a href="#" class="btn btn-primary">Join Internship <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="info-cards fade-in-up delay-3">
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>40 Days Duration</h3>
+                            <p>Intensive Industrial Training</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Certification</h3>
+                            <p>VLSI Internship Certificate</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>EDA Tools</h3>
+                            <p>Hands-on Lab Practice</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="unique-features">
+            <div class="container">
+                <!-- Stats Bar -->
+                <div class="stats-bar fade-in-up">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Learning Format</p>
+                            <h4 class="stat-value">Design & Simulation Labs</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-regular fa-calendar"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Batch Starts</p>
+                            <h4 class="stat-value">Monthly Cohorts</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-chip"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Core Tech</p>
+                            <h4 class="stat-value">Verilog & RTL</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Heading -->
+                <div class="section-header text-center fade-in-up">
+                    <h2>Advanced VLSI Program Highlights</h2>
+                    <p>Unlock the secrets of semiconductor engineering. Our program bridges the gap between digital
+                        logic theory and professional chip design workflows used by industry giants.</p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/1055/1055644.png"
+                                alt="Verilog"></div>
+                        <h3>Verilog HDL Mastery</h3>
+                        <p>Learn to model complex digital systems using Verilog for implementation on FPGA and ASIC.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/3201/3201558.png"
+                                alt="RTL"></div>
+                        <h3>RTL Design Flow</h3>
+                        <p>Master the standard cell-based design flow from specification to netlist generation.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png"
+                                alt="Verification"></div>
+                        <h3>FPGA Verification</h3>
+                        <p>Prototype your designs on live FPGA boards (Xilinx/Altera) and verify real-time performance.
+                        </p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/3090/3090114.png"
+                                alt="Analog"></div>
+                        <h3>CMOS Technology</h3>
+                        <p>Understand the physics of MOS transistors, logic gates, and VLSI physical design constraints.
+                        </p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/2821/2821637.png"
+                                alt="EDA"></div>
+                        <h3>EDA Tool Proficiency</h3>
+                        <p>Gain hands-on experience with industry tools like Cadence, Mentor Graphics, or open-source
+                            tools.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/1087/1087815.png"
+                                alt="Static"></div>
+                        <h3>Static Timing (STA)</h3>
+                        <p>Learn critical path analysis, setup/hold time constraints, and timing closure techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="what-is-da">
+            <div class="container">
+                <h2 class="text-center section-main-title">VLSI Design Ecosystem</h2>
+
+                <div class="da-dual-layout">
+                    <!-- Left Side: Text + Large Image -->
+                    <div class="da-left-panel fade-in-up">
+                        <h3>Chip Design Lifecycle</h3>
+                        <p>VLSI engineering is what makes your smartphones and computers possible. Our internship covers
+                            the front-end design cycle, focusing on RTL coding, functional verification, and logic
+                            synthesis. You will learn how high-level specifications are transformed into billions of
+                            transistors on a silicon wafer.</p>
+
+                        <div class="da-image-showcase">
+                            <img src="assets/VLSI.jpg" alt="VLSI Semiconductor Chip">
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Vertical List of Cards -->
+                    <div class="da-right-panel fade-in-up delay-1">
+                        <h3>Domain Specializations</h3>
+                        <div class="da-cards-stack">
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-1">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Front-End Design</h4>
+                                    <p>Architecture definition, RTL coding, and functional bug tracking.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-1">
+                                    <i class="fa-solid fa-vial-circle-check"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Design Verification</h4>
+                                    <p>Writing testbenches, assertions, and using UVM/OVM methodologies.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-1">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Physical Design</h4>
+                                    <p>Floorplanning, Placement, Routing, and GDSII generation basics.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-1">
+                                    <i class="fa-solid fa-wave-square"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Analog VLSI</h4>
+                                    <p>Designing OP-AMPS, DACs, and high-speed analog-to-digital converters.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="curriculum-roadmap">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>VLSI Career Roadmap</h2>
+                    <p>A structured 40-day transition from digital logic foundations to professional chip design.</p>
+                </div>
+
+                <div class="roadmap-container">
+                    <div class="roadmap-grid">
+                        <!-- Phase 1 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-toggle-on"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 1</span>
+                                    <h3>Digital Electronics & Verilog Foundations</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Strengthening digital logic concepts and introducing Verilog HDL.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Combinational & Sequential Circuits</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Number Systems & Boolean Logic</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Introduction to FSM (Finite State
+                                    Machines)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Verilog Basics: Syntax & Structure</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Behavioral vs Dataflow Modeling</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Writing Simple Verilog Modules</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-code-branch"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 2</span>
+                                    <h3>RTL Design & Simulation</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Building and testing RTL modules using simulation tools.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> RTL Design Concepts</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Designing Registers, Counters & ALUs</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Memory Design Basics (Simple RAM/ROM)
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Writing Testbenches in Verilog</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Simulation: ModelSim / Vivado Simulator
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Debugging using Waveforms</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-microchip"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 3</span>
+                                    <h3>FPGA Implementation Basics</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Taking designs from simulation to real hardware prototyping.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> FPGA Architecture Fundamentals</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Using Xilinx Vivado Toolchain</li>
+                                <li><i class="fa-regular fa-circle-check"></i> RTL Synthesis Basics</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Pin Configuration & Constraints</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Bitstream Generation</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Uploading Design to FPGA Board</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-check-double"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 4</span>
+                                    <h3>Mini Project & Industry Preparation</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Applying RTL design knowledge in a guided industrial project.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Designing Digital Systems (Processor
+                                    Blocks)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> RTL Optimization Basics</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Intro to Verification Concepts</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Debugging on Hardware</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Resume Building for VLSI Roles</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Interview Prep & Career Guidance</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-cta fade-in-up">
+                        <div class="cta-card">
+                            <h2>Submit Application for Next Batch</h2>
+
+                            <div class="countdown-container" id="countdown">
+                                <div class="timer-item">
+                                    <span class="timer-label">Days</span>
+                                    <div class="timer-box" id="days">12</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Hours</span>
+                                    <div class="timer-box" id="hours">08</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Mins</span>
+                                    <div class="timer-box" id="minutes">15</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Secs</span>
+                                    <div class="timer-box" id="seconds">42</div>
+                                </div>
+                            </div>
+
+                            <form class="inquiry-form">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Full Name*" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Email Address*" required>
+                                </div>
+                                <div class="form-group phone-input-group">
+                                    <span>+91</span>
+                                    <input type="tel" placeholder="Phone Number*" required>
+                                </div>
+                                <button type="submit" class="btn-advisor">Apply for VLSI Program</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Section -->
+                <div class="tech-stack-container fade-in-up">
+                    <h3>VLSI Tools & Languages</h3>
+                    <div class="tech-grid">
+                        <span class="tech-pill">Verilog HDL</span>
+                        <span class="tech-pill">SystemVerilog</span>
+                        <span class="tech-pill">Xilinx Vivado</span>
+                        <span class="tech-pill">ModelSim</span>
+                        <span class="tech-pill">Cadence Virtuoso</span>
+                        <span class="tech-pill">CMOS Logic</span>
+                        <span class="tech-pill">FPGA (Artix-7)</span>
+                        <span class="tech-pill">Static Timing Analysis</span>
+                        <span class="tech-pill">ASIC Flow</span>
+                        <span class="tech-pill">Tcl Scripting</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-choose">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Why Join VLSI Internship?</h2>
+                    <p class="text-white-50">High-demand skills for the booming semiconductor industry in India.</p>
+                </div>
+
+                <div class="choose-grid">
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Silicon Focus</h3>
+                        <p>Work on real-world chip design scenarios rather than just theoretical circuits.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3>Standard EDA Tools</h3>
+                        <p>Gain proficiency in tools used by Intel, Qualcomm, and NVIDIA engineers.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3>Industrial Mentors</h3>
+                        <p>Learn from professionals who have designed taped-out chips at top SOC firms.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>FPGA Prototyping</h3>
+                        <p>Test your logic real-time on physical hardware to understand timing and power.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-certificate"></i></div>
+                        <h3>Verified Credential</h3>
+                        <p>Earn a certificate that validates your RTL design and Verification skills to employers.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Tier-1 Placements</h3>
+                        <p>Job support for roles like RTL Designer, DV Engineer, and Synthesis Engineer.</p>
+                    </div>
+                </div>
+
+                <div class="hiring-companies-section fade-in-up">
+                    <h3 class="text-center hire-title">Companies Hiring VLSI Engineers</h3>
+                    <div class="company-logos">
+                        <div class="company-logo-item"><img src="assets/Microsoft.png" alt="Intel"></div>
+                        <div class="company-logo-item"><img src="assets/amazon.png" alt="Qualcomm"></div>
+                        <div class="company-logo-item"><img src="assets/google.png" alt="NVIDIA"></div>
+                        <div class="company-logo-item"><img src="assets/Reliance.png" alt="AMD"></div>
+                        <div class="company-logo-item"><img src="assets/Jio.jpg" alt="ARM"></div>
+                        <div class="company-logo-item"><img src="assets/tcs.png" alt="TCS VLSI"></div>
+                        <div class="company-logo-item"><img src="assets/Accenture.png" alt="Wipro"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>One Step Closer to a VLSI Career</h2>
+                    <p>Unlock the highest-paying engineering roles with our expert-led VLSI program.</p>
+                </div>
+
+                <div class="pricing-card fade-in-up">
+                    <div class="popular-badge">
+                        <i class="fa-solid fa-star"></i> Industry Choice
+                    </div>
+
+                    <div class="pricing-header">
+                        <h3>VLSI Design & Verification</h3>
+                        <div class="price">Rs. 12,000/- <small class="original-price-tag">Rs. 15,000/-</small></div>
+                        <p class="payment-note">Limited Seats * 40-Day Industrial Program</p>
+                    </div>
+
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-circle-check"></i> 40-Days Intensive Industrial Training</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Full Access to EDA Simulation Tools</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Verilog HDL & RTL Design Boot Camp</li>
+                        <li><i class="fa-solid fa-circle-check"></i> FPGA Real-time Prototyping Sessions</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Internship Certificate + Portfolio Help</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Mock Interviews for Core Companies</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 100% Industry Oriented Projects</li>
+                    </ul>
+
+                    <a href="#" class="btn btn-pricing btn-es">Secure Your Enrollment</a>
+
+                    <div class="cohort-info">
+                        <i class="fa-solid fa-calendar-days"></i> Next Batch Starts March 15, 2026
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-stats">
+            <div class="container">
+                <div class="stats-wrapper fade-in-up">
+                    <div class="stat-card">
+                        <h2>500+</h2>
+                        <p>Logic Designs Verified</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>4.8/5</h2>
+                        <p>Tool Training Satisfaction</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>$10B+</h2>
+                        <p>Chip Industry Growth</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="final-cta">
+            <div class="container text-center fade-in-up">
+                <span class="cta-label">BUILD THE FUTURE OF SILICON</span>
+                <h2>Expertise in Chip Design is the ultimate career edge.</h2>
+                <a href="#" class="btn btn-primary btn-large cta-enroll-btn">Enroll for VLSI Program</a>
+            </div>
+        </section>
+
+        <section class="compliances-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Our Compliances</h2>
+                </div>
+
+                <div class="compliances-wrapper fade-in-up">
+                    <div class="compliances-container">
+                        <div class="cert-grid">
+                            <div class="cert-item"><img src="assets/1.png" alt="CMMI Level 3 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/2.png" alt="ISO/IEC 20000 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/3.png" alt="ISO/IEC 27001 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/4.png" alt="ISO 9001 Compliance Certificate"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-pattern-overlay"></div>
+
+            <div class="request-bar">
+                <div class="container bar-content">
+                    <a href="https://wa.me/918799488096" class="btn-request">Request a Call Back</a>
+                    <div class="back-to-top" id="backToTop">
+                        <i class="fa-solid fa-angles-up"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-bg"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col company-info">
+                <div class="footer-logo">
+                    <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+                </div>
+                <p class="address">
+                    227, Axisbank Building, 4th Floor, 2nd Cross<br>
+                    Rd, Neeladri Nagar, Electronic City Phase I,<br>
+                    Bengaluru, Karnataka 560100
+                </p>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3>Quick Contact</h3>
+                <div class="contact-card">
+                    <div class="contact-text">
+                        <span class="contact-label">Talk to Our Expert !!</span>
+                        <span class="phone-number">(+91) 8799488096</span>
+                    </div>
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-col footer-links">
+                <h3>Internships</h3>
+                <ul>
+                    <li><a href="data-analytics.html"><i class="fa-solid fa-chevron-right"></i> Data Analytics</a></li>
+                    <li><a href="embedded-systems.html"><i class="fa-solid fa-chevron-right"></i> Embedded Systems</a>
+                    </li>
+                    <li><a href="iot-internship.html"><i class="fa-solid fa-chevron-right"></i> IoT Internship</a></li>
+                    <li><a href="vlsi-internship.html"><i class="fa-solid fa-chevron-right"></i> VLSI Internship</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/scroll-animations.js"></script>
+</body>
+
+</html>

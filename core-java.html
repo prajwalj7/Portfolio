@@ -1,0 +1,3672 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Java Programming | Advanced Certification Training</title>
+    <meta name="description"
+        content="Master the foundation of enterprise computing. Advanced Certification in Core Java Programming in Bangalore.">
+    <style>
+:root {
+    --primary-color: #FFC107;
+    --primary-hover: #E5AC00;
+    --bg-dark: #0A0E17;
+    --navy-blue: #0A0C2B;
+    --card-bg: rgba(26, 34, 52, 0.6);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-white: #FFFFFF;
+    --text-gray: #B0B8C4;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Utilities --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #000;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-white);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-white);
+    transform: translateY(-3px);
+}
+
+.btn-navy {
+    background-color: #0A0C2B;
+    color: var(--text-white);
+    padding: 0.7rem 1.8rem;
+    font-size: 0.95rem;
+}
+
+.btn-navy:hover {
+    background-color: #12164A;
+    transform: translateY(-2px);
+}
+
+.btn-navy-outline {
+    background-color: transparent;
+    color: #0A0C2B;
+    border: 2px solid #0A0C2B;
+    padding: 0.7rem 1.8rem;
+    font-size: 0.95rem;
+}
+
+.btn-navy-outline:hover {
+    background-color: #0A0C2B;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* --- Hiring Companies Section --- */
+.hiring-companies-section {
+    margin-top: 6rem;
+    padding: 6rem 3rem;
+    /* Added horizontal padding */
+    background: #fff;
+    border-radius: 40px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    /* Prevent spillover */
+}
+
+.hire-title {
+    font-size: 2.2rem;
+    color: #0b121c;
+    /* Darker for better contrast on white */
+    margin-bottom: 4rem;
+    font-weight: 800;
+}
+
+.company-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.company-logo-item {
+    flex: 0 0 calc(20% - 2rem);
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.company-logo-item img {
+    max-width: 100%;
+    height: 70px;
+    /* Slightly larger as requested */
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.company-logo-item:hover {
+    transform: translateY(-10px);
+}
+
+.company-logo-item span {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #555;
+    text-align: center;
+    letter-spacing: -0.2px;
+}
+
+/* Specific colors for some brand icons to match image vibes */
+.company-logo-item.microsoft i {
+    color: #f25022;
+}
+
+.company-logo-item.amazon i {
+    color: #ff9900;
+}
+
+.company-logo-item.google i {
+    color: #4285f4;
+}
+
+.company-logo-item:hover {
+    transform: scale(1.08);
+}
+
+@media (max-width: 992px) {
+    .company-logos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .company-logos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hire-title {
+        font-size: 1.5rem;
+        padding: 0 1rem;
+    }
+}
+
+/* --- Header & Nav --- */
+header {
+    background-color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.top-bar {
+    background-color: var(--navy-blue);
+    padding: 0.4rem 0;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+}
+
+.logo img {
+    height: 60px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: #0A0C2B;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 1rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    padding: 0.75rem 1.5rem;
+    color: #555 !important;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f8f9fa;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.nav-buttons .btn {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.9rem;
+}
+
+.nav-buttons .btn-navy:first-child {
+    padding-left: 1.8rem;
+    padding-right: 1.8rem;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: #333;
+    cursor: pointer;
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    padding: 6rem 0 8rem;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(100% 100% at 0% 0%, #0D1B3E 0%, #030712 100%);
+}
+
+.da-hero-bg {
+    background: linear-gradient(rgba(13, 27, 62, 0.85), rgba(3, 7, 18, 0.95)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.dm-hero-bg {
+    background: linear-gradient(rgba(13, 27, 62, 0.85), rgba(3, 7, 18, 0.95)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2026&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.ds-hero-bg {
+    background: linear-gradient(rgba(13, 27, 62, 0.85), rgba(3, 7, 18, 0.95)), url('https://images.unsplash.com/photo-1518186239717-2e9b69d7744a?q=80&w=1974&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.ml-hero-bg {
+    background: linear-gradient(rgba(13, 27, 62, 0.85), rgba(3, 7, 18, 0.95)), url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.circuit-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 50px 50px, 50px 50px;
+}
+
+/* Rotating circles */
+.hero-background::after,
+.hero-background::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -10%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.hero-background::after {
+    width: 600px;
+    height: 600px;
+    animation: rotate 60s linear infinite;
+}
+
+.hero-background::before {
+    width: 850px;
+    height: 850px;
+    animation: rotate 90s linear infinite reverse;
+}
+
+@keyframes rotate {
+    from {
+        transform: translateY(-50%) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+.ai-watermark {
+    position: absolute;
+    bottom: 5%;
+    right: 10%;
+    font-size: 30rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    user-select: none;
+    pointer-events: none;
+}
+
+.glow-effect {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.05) 0%, transparent 70%);
+    filter: blur(50px);
+}
+
+/* --- Hero Section & CTA Form --- */
+.hero {
+    position: relative;
+    padding: 4rem 0 6rem;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-left-content {
+    flex: 1;
+    max-width: 650px;
+}
+
+.hero-right-cta {
+    flex: 0 0 420px;
+}
+
+.hero .container {
+    max-width: 1300px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--primary-color);
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+}
+
+.badge span {
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.hero h1 .highlight {
+    color: var(--primary-color);
+}
+
+.description {
+    font-size: 1.15rem;
+    color: var(--text-gray);
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+.cta-group {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.info-cards {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* CTA Card */
+.cta-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.cta-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+/* Countdown Timer */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.timer-item {
+    text-align: center;
+}
+
+.timer-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #888;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.timer-box {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    min-width: 50px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Inquiry Form */
+.inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.6rem 0;
+    border: none;
+    border-bottom: 1.5px solid #ddd;
+    font-family: inherit;
+    font-size: 1rem;
+    background: transparent;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-bottom-color: #007bff;
+}
+
+.phone-input-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.country-code {
+    flex: 0 0 80px;
+}
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.radio-items {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #444;
+}
+
+.radio-item input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #007bff;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #007bff;
+}
+
+.checkbox-group a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.btn-advisor {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.btn-advisor:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+@media (max-width: 1100px) {
+    .hero-flex {
+        flex-direction: column;
+        gap: 4rem;
+        text-align: center;
+    }
+
+    .hero-left-content {
+        max-width: 100%;
+    }
+
+    .hero-right-cta {
+        flex: 1;
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .info-cards {
+        justify-content: center;
+    }
+
+    .cta-group {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+}
+
+.info-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 320px;
+    transition: var(--transition);
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+.icon-box i {
+    font-size: 1.35rem;
+    color: var(--primary-color);
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.feature-icon,
+.da-service-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.feature-icon i,
+.da-service-icon i {
+    font-size: 1.6rem;
+}
+
+.feature-icon img,
+.da-service-icon img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon img,
+.da-service-card:hover .da-service-icon img {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.info-text h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.info-text p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+/* --- Animations --- */
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+.delay-3 {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Unique Features Section --- */
+.unique-features {
+    background-color: #F8F9FA;
+    padding: 2rem 0 2rem;
+    color: #000;
+}
+
+.stats-bar {
+    background: #fff;
+    padding: 1.5rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    margin-top: -5.5rem;
+    position: relative;
+    z-index: 20;
+    margin-bottom: 3rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.stat-icon {
+    font-size: 1.6rem;
+    color: #0d6efd;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 0.2rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.section-header {
+    max-width: 850px;
+    margin: 0 auto 5rem;
+}
+
+.section-header h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: #000;
+}
+
+.section-header p {
+    font-size: 1.2rem;
+    color: #555;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.feature-card {
+    background: #fff;
+    border: 1px solid #E9ECEF;
+    padding: 2.5rem;
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background-color: #8FD8D8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #000;
+    font-size: 1.3rem;
+}
+
+.feature-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #000;
+}
+
+.feature-card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+}
+
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-bar {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem;
+        margin-top: -2rem;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .hero {
+        padding: 5rem 0;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .cta-group {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .info-card {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* --- Curriculum Roadmap --- */
+.curriculum-roadmap {
+    background-color: #fff;
+    padding: 8rem 0;
+}
+
+.roadmap-container {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.roadmap-grid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.roadmap-cta {
+    flex: 0 0 420px;
+    position: sticky;
+    top: 100px;
+}
+
+/* --- CTA Card within Roadmap --- */
+.cta-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border: 1px solid #E9ECEF;
+    color: #333;
+}
+
+.cta-card h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #000;
+}
+
+/* Countdown Timer */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.timer-item {
+    text-align: center;
+}
+
+.timer-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.timer-box {
+    background: #F8F9FA;
+    border: 1px solid #E9ECEF;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0d6efd;
+    border-radius: 12px;
+}
+
+/* Inquiry Form */
+.inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid #E9ECEF;
+    background: #F8F9FA;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #0d6efd;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+}
+
+.phone-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #F8F9FA;
+    border: 1px solid #E9ECEF;
+    border-radius: 10px;
+    padding: 0 0.8rem;
+}
+
+.phone-input-group .country-code {
+    border: none;
+    background: none;
+    padding: 0.9rem 0;
+    width: 50px;
+    font-weight: 600;
+}
+
+.phone-input-group span {
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.phone-input-group input {
+    border: none;
+    background: none;
+    padding: 0.9rem 0;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.radio-group>span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.radio-items {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.checkbox-group input {
+    margin-top: 0.3rem;
+}
+
+.checkbox-group label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+.checkbox-group a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-advisor {
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 1.1rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.btn-advisor:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+}
+
+@media (max-width: 992px) {
+    .roadmap-container {
+        flex-direction: column;
+    }
+
+    .roadmap-cta {
+        flex: none;
+        width: 100%;
+        position: static;
+    }
+
+    .cta-card {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+.roadmap-card {
+    background: #fff;
+    border: 1px solid #E9ECEF;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.roadmap-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.roadmap-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.roadmap-title-area {
+    flex: 1;
+}
+
+.roadmap-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--navy-blue);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.week-label {
+    display: block;
+    color: #0d6efd;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.roadmap-title-area h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #000;
+}
+
+.session-badge {
+    background-color: #CFE2FF;
+    color: #084298;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.module-desc {
+    color: #6c757d;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.roadmap-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    list-style: none;
+}
+
+.roadmap-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.roadmap-list li i {
+    color: #28a745;
+    font-size: 1.1rem;
+}
+
+/* --- Tech Stack --- */
+.tech-stack-container {
+    background-color: #1a3ab2;
+    padding: 4rem;
+    border-radius: 24px;
+    margin-top: 6rem;
+    text-align: center;
+    color: #fff;
+}
+
+.tech-stack-container h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+}
+
+.tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.tech-pill {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.8rem 1.8rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.tech-pill:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+
+/* --- Responsive Roadmap --- */
+@media (max-width: 768px) {
+    .roadmap-list {
+        grid-template-columns: 1fr;
+    }
+
+    .session-badge {
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+    .roadmap-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .tech-stack-container {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+}
+
+/* --- Why Choose Section --- */
+.why-choose {
+    background: radial-gradient(circle at 50% 50%, #1e4bd6 0%, #0d2a8c 100%);
+    padding: 8rem 0;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.text-white {
+    color: #fff !important;
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.choose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 6rem;
+}
+
+.choose-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    transition: var(--transition);
+}
+
+.choose-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.choose-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #000;
+    font-size: 1.3rem;
+}
+
+.choose-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.choose-card p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+/* --- Outcomes Banner --- */
+.outcomes-banner {
+    background-color: var(--primary-color);
+    border-radius: 30px;
+    padding: 4rem;
+    color: #000;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.outcomes-header h2 {
+    font-size: 2.22rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.outcomes-header p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+}
+
+.outcomes-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.outcome-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.outcome-item i {
+    color: #000;
+    font-size: 1.4rem;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .choose-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .choose-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .outcomes-list {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .outcomes-banner {
+        padding: 3rem 1.5rem;
+    }
+
+    .outcomes-header h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* --- Pricing Section --- */
+.pricing-section {
+    background-color: #fff;
+    padding: 8rem 0;
+    color: #000;
+}
+
+.pricing-card {
+    max-width: 800px;
+    margin: 4rem auto 0;
+    background: #fff;
+    border: 3px solid #638ef9;
+    border-radius: 24px;
+    padding: 4rem;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+}
+
+.popular-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--primary-color);
+    color: #000;
+    padding: 0.6rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.pricing-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.pricing-header h3 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 0.5rem;
+}
+
+.payment-note {
+    color: #6c757d;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.pricing-list {
+    list-style: none;
+    max-width: 500px;
+    margin: 0 auto 4rem;
+}
+
+.pricing-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.pricing-list li i {
+    color: #28a745;
+    font-size: 1.4rem;
+}
+
+.btn-pricing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(90deg, #2563eb 0%, #1e3a8a 100%);
+    color: #fff !important;
+    padding: 1.25rem;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    width: 100%;
+    text-align: center;
+    transition: var(--transition);
+    border: none;
+    margin-bottom: 2rem;
+    text-decoration: none;
+}
+
+.btn-pricing:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.cohort-info {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: #333;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.cohort-info i {
+    color: #2563eb;
+    font-size: 1.2rem;
+}
+
+/* --- FAQ Section --- */
+.faq-section {
+    background-color: #f9fafb;
+    padding: 8rem 0;
+    color: #000;
+}
+
+.faq-accordion {
+    max-width: 900px;
+    margin: 4rem auto 0;
+}
+
+.faq-item {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faq-question {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.faq-question h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.faq-question i {
+    font-size: 1rem;
+    color: #6b7280;
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    padding: 0 2rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+}
+
+.faq-answer p {
+    padding-bottom: 1.5rem;
+    color: #4b5563;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Active state */
+.faq-item.active {
+    border-color: #2563eb;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.faq-item.active .faq-answer {
+    max-height: 250px;
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+    color: #2563eb;
+}
+
+.faq-contact {
+    text-align: center;
+    margin-top: 5rem;
+    padding: 3rem;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px dashed #2563eb;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.faq-contact p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 1.5rem;
+}
+
+/* FAQ Responsive */
+@media (max-width: 768px) {
+    .faq-question {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .faq-question h3 {
+        font-size: 1.05rem;
+    }
+
+    .faq-contact {
+        padding: 2rem 1rem;
+    }
+}
+
+/* --- Pricing Responsive --- */
+@media (max-width: 768px) {
+    .pricing-card {
+        padding: 3rem 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .pricing-header h3 {
+        font-size: 1.8rem;
+    }
+
+    .price {
+        font-size: 3rem;
+    }
+
+    .btn-pricing {
+        font-size: 1.1rem;
+        padding: 1rem;
+    }
+}
+
+/* --- Final CTA Section --- */
+.final-cta {
+    padding: 12rem 0;
+    background: linear-gradient(rgba(5, 6, 20, 0.85), rgba(5, 6, 20, 0.85)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cta-label {
+    display: inline-block;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.final-cta h2 {
+    font-size: 5rem;
+    font-weight: 800;
+    margin-bottom: 4rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.1;
+}
+
+.cta-enroll-btn {
+    background-color: var(--primary-color) !important;
+    color: #000 !important;
+    padding: 1.5rem 4rem !important;
+    font-size: 1.4rem !important;
+    font-weight: 800 !important;
+    border-radius: 50px !important;
+    display: inline-block;
+    box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3);
+    transition: var(--transition);
+}
+
+.cta-enroll-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 193, 7, 0.5);
+}
+
+/* --- Compliances Section --- */
+.compliances-section {
+    background-color: var(--navy-blue);
+    padding: 6rem 0 12rem;
+    /* Increased bottom padding for bar */
+    position: relative;
+    overflow: hidden;
+}
+
+.compliances-wrapper {
+    margin-top: 4rem;
+    position: relative;
+    z-index: 5;
+}
+
+.compliances-container {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 40px;
+    padding: 4rem 3rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.cert-item {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.05);
+    /* Grey card shadow from image */
+    transition: var(--transition);
+    cursor: pointer;
+    text-align: center;
+}
+
+.cert-item:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 15px 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.cert-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+.request-bar {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-request {
+    background-color: #FFC107;
+    color: #fff;
+    padding: 0.8rem 2.5rem;
+    border-radius: 0 50px 50px 0;
+    /* Pill-like start from left edge */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+    transition: var(--transition);
+    margin-left: -2rem;
+    /* Pull towards left edge as in image */
+}
+
+.btn-request:hover {
+    padding-left: 3rem;
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.5);
+}
+
+.back-to-top {
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.2rem;
+}
+
+.back-to-top:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+}
+
+/* Wave Background Effect */
+.wave-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.tech-pattern-overlay {
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 35%;
+    height: 120%;
+    background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+    opacity: 0.1;
+    transform: rotate(-15deg);
+    z-index: 2;
+}
+
+/* --- Main Footer --- */
+.main-footer {
+    background-color: #050614;
+    padding: 8rem 0 4rem;
+    color: #fff;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.5fr;
+    gap: 6rem;
+}
+
+.footer-logo img {
+    height: 120px;
+    margin-bottom: 2rem;
+    filter: brightness(0) invert(1);
+}
+
+.address {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.footer-col h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.contact-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #000;
+}
+
+.contact-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-label {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.phone-number {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: #e9efff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #2563eb;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 1rem;
+}
+
+.footer-links ul li a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.footer-links ul li a i {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-links ul li a:hover {
+    color: #fff;
+    transform: translateX(5px);
+}
+
+/* --- Responsive Footer --- */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+
+    .footer-col.footer-links {
+        grid-column: span 2;
+    }
+
+    .cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .footer-col.footer-links {
+        grid-column: span 1;
+    }
+
+    .final-cta h2 {
+        font-size: 2.2rem;
+    }
+
+    .main-footer {
+        padding: 5rem 0 3rem;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Trust Stats Section --- */
+.trust-stats {
+    background-color: #000;
+    padding: 6rem 0;
+}
+
+.stats-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background-color: #f1f1f1;
+    padding: 3.5rem 2rem;
+    border-radius: 24px;
+    text-align: center;
+    min-width: 300px;
+    flex: 1;
+    max-width: 380px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    background-color: #ffffff;
+    box-shadow: 0 30px 60px rgba(255, 255, 255, 0.1);
+}
+
+.stat-card h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.stat-card p {
+    color: #555;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Trust Stats Responsive */
+@media (max-width: 992px) {
+    .stat-card {
+        min-width: calc(50% - 3rem);
+    }
+}
+
+@media (max-width: 768px) {
+    .trust-stats {
+        padding: 4rem 0;
+    }
+
+    .stats-wrapper {
+        gap: 1.5rem;
+    }
+
+    .stat-card {
+        min-width: 100%;
+        padding: 2.5rem 1.5rem;
+    }
+
+    .stat-card h2 {
+        font-size: 2.8rem;
+    }
+
+    .stat-card p {
+        font-size: 1.1rem;
+    }
+}
+
+/* --- New What is Data Analytics Section (Light Theme) --- */
+.what-is-da {
+    padding: 2rem 0 8rem;
+    background-color: #f8faff;
+    /* Light Blue/White Background */
+    color: #333;
+}
+
+.section-main-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 4rem;
+    color: #0b121c;
+}
+
+.da-dual-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: flex-start;
+}
+
+.da-left-panel h3 {
+    font-size: 1.8rem;
+    color: #0b121c;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.da-left-panel p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 2.5rem;
+}
+
+.da-image-showcase {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.da-image-showcase img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.da-image-showcase:hover img {
+    transform: scale(1.03);
+}
+
+.da-right-panel h3 {
+    font-size: 1.8rem;
+    color: #0b121c;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.da-cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.da-service-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.da-service-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: rgba(45, 156, 219, 0.3);
+}
+
+.da-service-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+/* Icon box colors from the reference image */
+.icon-1 {
+    background: #3c91ff;
+}
+
+/* Blue */
+.icon-2 {
+    background: #4ec2ff;
+}
+
+/* Light Blue */
+.icon-3 {
+    background: #37b0ff;
+}
+
+/* Azure */
+.icon-4 {
+    background: #2ab6fb;
+}
+
+/* Cyan */
+
+.da-service-info h4 {
+    margin-bottom: 0.4rem;
+    font-size: 1.2rem;
+    color: #0b121c;
+}
+
+.da-service-info p {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+}
+
+@media (max-width: 992px) {
+    .da-dual-layout {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+
+    .section-main-title {
+        font-size: 2rem;
+    }
+}
+
+/* --- Data Analytics Lifecycle Section --- */
+.visual-content-section {
+    padding: 8rem 0;
+    position: relative;
+}
+
+.bg-dark-vibrant {
+    background: #0b121c;
+    color: #fff;
+}
+
+.visual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.visual-text h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+}
+
+.visual-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 3rem;
+}
+
+.check-list {
+    list-style: none;
+    margin-bottom: 3rem;
+    padding-left: 0;
+}
+
+.check-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 1.15rem;
+    margin-bottom: 1.2rem;
+    color: #fff;
+}
+
+.check-list li i {
+    color: #2D9CDB;
+    font-size: 1.4rem;
+}
+
+/* Dashboard Mockup Styling */
+.dashboard-mockup {
+    background: #1a2234;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: var(--transition);
+}
+
+.dashboard-mockup:hover {
+    transform: perspective(1000px) rotateY(0deg) translateY(-10px);
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.window-controls span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.window-controls span:nth-child(1) {
+    background: #ff5f56;
+}
+
+.window-controls span:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.window-controls span:nth-child(3) {
+    background: #27c93f;
+}
+
+.mockup-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+}
+
+.mockup-chart {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    min-height: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.mockup-chart::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(transparent, rgba(45, 156, 219, 0.2));
+}
+
+.mockup-chart.big {
+    height: 250px;
+}
+
+.mockup-side {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mockup-chart.small {
+    height: 117px;
+}
+
+.mockup-overlay {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    background: #2D9CDB;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    font-weight: 700;
+    z-index: 2;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 992px) {
+    .visual-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+
+    .mockup-overlay {
+        position: static;
+        margin-top: 2rem;
+        width: fit-content;
+    }
+}
+
+/* --- Embedded Systems Page Specific --- */
+.es-hero-bg {
+    background: linear-gradient(135deg, #0a0e17 0%, #0d121c 100%) !important;
+}
+
+.price-stack {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.price-stack .original-price {
+    font-size: 1rem;
+    text-decoration: line-through;
+    text-decoration-color: #ff3e3e;
+    text-decoration-thickness: 3px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+}
+
+.price-stack .discounted-price {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #FFC107;
+    margin: 0;
+}
+
+.da-service-icon i {
+    font-size: 1.6rem;
+}
+
+.btn-pricing.btn-es {
+    background: #FFC107;
+    color: #000;
+    font-weight: 700;
+}
+
+.btn-pricing.btn-es:hover {
+    background: #e6ae00;
+    color: #000;
+    transform: translateY(-3px);
+}
+
+.main-footer.es-footer {
+    padding: 6rem 0 2rem;
+    background: #070b12;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.original-price-tag {
+    font-size: 1.5rem;
+    text-decoration: line-through;
+    text-decoration-color: #ff3e3e;
+    text-decoration-thickness: 3px;
+    color: rgba(0, 0, 0, 0.4);
+    margin-left: 15px;
+    font-weight: 700;
+}
+</style>
+    <!-- Google Fonts: Montserrat & Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <div class="contact-info">
+                    <span>For Whatsapp & Call : +91 8799488096</span>
+                </div>
+                <div class="course-info">
+                    <span>Core Java Course in Bangalore</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">IETM Level 4</a></li>
+                        <li><a href="#">CBT Development</a></li>
+                        <li><a href="#">AR/VR Solutions</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Internships <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="embedded-systems.html">Embedded Systems</a></li>
+                        <li><a href="iot-internship.html">IoT Internship</a></li>
+                        <li><a href="vlsi-internship.html">VLSI Internship</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active">All Courses <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html">Agentic AI</a></li>
+                        <li><a href="data-analytics.html">Data Analytics</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="data-science.html">Data Science</a></li>
+                        <li><a href="machine-learning.html">Machine Learning</a></li>
+                        <li><a href="python-fullstack.html">Python Fullstack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Gallery</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-navy">Register Now</a>
+                <a href="#" class="btn btn-navy">Login</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-background ml-hero-bg">
+                <div class="circuit-pattern"></div>
+                <div class="glow-effect"></div>
+                <!-- Changed watermark to JAVA -->
+                <div class="ai-watermark">JAVA</div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="badge fade-in">
+                    <span>Object-Oriented Principles & Real-world Applications</span>
+                </div>
+
+                <h1 class="fade-in-up">
+                    Advanced Certification in <br>
+                    <span class="highlight">Core Java Programming</span>
+                </h1>
+
+                <p class="description fade-in-up delay-1">
+                    Master the foundation of enterprise computing. Gain expertise in Java syntax, OOP concepts,
+                    Collections Framework, Multithreading, and Modern Java 8+ Features.
+                </p>
+
+                <div class="cta-group fade-in-up delay-2">
+                    <a href="#" class="btn btn-primary">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-secondary">Download Syllabus <i class="fa-solid fa-download"></i></a>
+                </div>
+
+                <div class="info-cards fade-in-up delay-3">
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>30-45 Days</h3>
+                            <p>Dedicated learning</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Certification</h3>
+                            <p>Industry Recognized</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>ILT Format</h3>
+                            <p>Instructor-Led Training</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="unique-features">
+            <div class="container">
+                <!-- Stats Bar -->
+                <div class="stats-bar fade-in-up">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Learning Format</p>
+                            <h4 class="stat-value">Live Interactive Learning</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Cohort Starts On</p>
+                            <h4 class="stat-value">March 2026</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Course Duration</p>
+                            <h4 class="stat-value">30-45 Days</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Heading -->
+                <div class="section-header text-center fade-in-up">
+                    <h2>Build Enterprise Foundations</h2>
+                    <p>Our Core Java course bridges the gap between basic coding and complex system architecture,
+                        preparing you for robust enterprise software roles.</p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><i class="fa-brands fa-java"></i></div>
+                        <h3>JVM Architecture</h3>
+                        <p>Deep dive into the Java Virtual Machine, Classloaders, Bytecode, and Memory Management.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><i class="fa-solid fa-cubes"></i></div>
+                        <h3>OOPs Concepts</h3>
+                        <p>Master core object-oriented models: Inheritance, Polymorphism, Abstraction, and
+                            Encapsulation.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><i class="fa-solid fa-sitemap"></i></div>
+                        <h3>Collections Framework</h3>
+                        <p>Optimize data manipulation with Lists, Sets, Maps, Queues, and powerful internal algorithms.
+                        </p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Exception Handling</h3>
+                        <p>Build fault-tolerant applications seamlessly managing unchecked/checked exceptions and custom
+                            flows.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>Multithreading</h3>
+                        <p>Implement high-concurrency systems, synchronization primitives, thread pools, and race
+                            condition prevention.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><i class="fa-solid fa-code-branch"></i></div>
+                        <h3>Java 8+ Features</h3>
+                        <p>Modernize your code using Lambdas, Streams API, Functional Interfaces, and advanced I/O
+                            capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="curriculum-roadmap">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Complete Curriculum Roadmap</h2>
+                    <p>A comprehensive journey from syntax roots to multi-threaded engineering.</p>
+                </div>
+
+                <div class="roadmap-container">
+                    <div class="roadmap-grid">
+                        <!-- Phase 1 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-terminal"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Day 1–5</span>
+                                    <h3>Java Foundations & Environment Setup</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc"><strong>Focus:</strong> Strong basics and syntax confidence</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> JDK, JRE, JVM Architecture (Simple
+                                    Understanding)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Installing Java & IDE Setup (Eclipse /
+                                    IntelliJ)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Variables, Data Types & Typecasting</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Operators & Control Flow (if, switch)
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Loops & Arrays Basics</li>
+                                <li><i class="fa-solid fa-wrench"></i> Basic Java programs (calculator, pattern
+                                    printing)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-cubes"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Day 6–10</span>
+                                    <h3>Object-Oriented Programming (OOP)</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc"><strong>Focus:</strong> Writing structured and reusable code</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Classes, Objects & Constructors</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Encapsulation & Abstraction (Simple
+                                    Examples)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Inheritance Basics</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Interfaces Overview</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Keywords: this, static, final</li>
+                                <li><i class="fa-solid fa-wrench"></i> Student Management System (OOP-based)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Day 11–15</span>
+                                    <h3>Strings & Exception Handling</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc"><strong>Focus:</strong> Writing robust and optimized Java programs
+                            </p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> String vs StringBuilder vs StringBuffer
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> String Pool & Immutability (Simplified)
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Exception Handling Basics
+                                    (try-catch-finally)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> throw vs throws</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Custom Exceptions (Intro Level)</li>
+                                <li><i class="fa-solid fa-wrench"></i> Login validation with exception handling</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-shapes"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Day 16–20</span>
+                                    <h3>Collections Framework</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc"><strong>Focus:</strong> Working with real-world data structures</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Introduction to Collections</li>
+                                <li><i class="fa-regular fa-circle-check"></i> List (ArrayList, LinkedList)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Set (HashSet basics)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Map (HashMap basics)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Generics in Collections (Simple
+                                    Understanding)</li>
+                                <li><i class="fa-solid fa-wrench"></i> Contact Manager using Collections</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 5 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Day 21–25</span>
+                                    <h3>Multithreading & Modern Java</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc"><strong>Focus:</strong> Performance and modern Java features</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Thread Basics & Lifecycle</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Creating Threads (Runnable & Thread
+                                    class)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Synchronization Basics</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Lambda Expressions (Intro)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Streams API Basics</li>
+                                <li><i class="fa-solid fa-wrench"></i> Multi-threaded task simulation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 6 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-rocket"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Day 26–30</span>
+                                    <h3>Project Foundation & Integration</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc"><strong>Focus:</strong> Building project foundation with Core Java
+                                concepts</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> File Handling Basics (Read/Write Files)
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Combining OOP + Collections + Exceptions
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Project Structuring & Code Organization
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Debugging & Best Practices</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Initial Project Setup & Architecture</li>
+                                <li><i class="fa-solid fa-wrench"></i> Project foundation implementation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 7 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-code-branch"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Day 30–45</span>
+                                    <h3>Industry Project & Internship Completion</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc"><strong>Focus:</strong> Complete industry-grade project development
+                            </p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Advanced Project Development</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Real-time Feature Implementation</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Code Review & Optimization</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Testing & Quality Assurance</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Final Project Presentation</li>
+                                <li><i class="fa-solid fa-wrench"></i> Complete industry-grade project delivery</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-cta fade-in-up">
+                        <div class="cta-card">
+                            <h2>Admissions Close On 26<sup>th</sup> Feb</h2>
+
+                            <div class="countdown-container" id="countdown">
+                                <div class="timer-item">
+                                    <span class="timer-label">Days</span>
+                                    <div class="timer-box" id="days">03</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Hours</span>
+                                    <div class="timer-box" id="hours">06</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Minutes</span>
+                                    <div class="timer-box" id="minutes">54</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Seconds</span>
+                                    <div class="timer-box" id="seconds">35</div>
+                                </div>
+                            </div>
+
+                            <form class="inquiry-form">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Name*" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Email*" required>
+                                </div>
+                                <div class="form-group phone-input-group">
+                                    <select class="country-code">
+                                        <option value="IN">IN</option>
+                                        <option value="US">US</option>
+                                        <option value="UK">UK</option>
+                                    </select>
+                                    <span>+91</span>
+                                    <input type="tel" placeholder="Phone Number*" required>
+                                </div>
+                                <div class="radio-group">
+                                    <span>Inquiry for :</span>
+                                    <div class="radio-items">
+                                        <label class="radio-item">
+                                            <input type="radio" name="inquiry_type" value="student" checked> Student
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="inquiry_type" value="professional"> Professional
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="privacy-rm-ml" required>
+                                    <label for="privacy-rm-ml">By providing your contact details, you agree to our <a
+                                            href="#">Privacy Policy</a></label>
+                                </div>
+                                <button type="submit" class="btn-advisor">Talk to Our Advisor</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Section -->
+                <div class="tech-stack-container fade-in-up">
+                    <h3>Tools & Concepts Mastered</h3>
+                    <div class="tech-grid">
+                        <span class="tech-pill">Java</span>
+                        <span class="tech-pill">JVM Core</span>
+                        <span class="tech-pill">OOPs Patterns</span>
+                        <span class="tech-pill">Eclipse/IntelliJ</span>
+                        <span class="tech-pill">Concurrency/Multithreading</span>
+                        <span class="tech-pill">Collections</span>
+                        <span class="tech-pill">Java 8 API</span>
+                        <span class="tech-pill">Exception Flow</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-choose">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Why Choose Our Core Java Course?</h2>
+                    <p class="text-white-50">Java remains the undisputed king of banking, backend software, and Fortune
+                        500 architecture. Secure your foundation here.</p>
+                </div>
+
+                <div class="choose-grid">
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-brands fa-java"></i></div>
+                        <h3>Deep JVM Intuition</h3>
+                        <p>Learn exactly how your code is compiled, loaded, verified, and executed locally and on remote
+                            massive servers.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-code"></i></div>
+                        <h3>Clean Architecture</h3>
+                        <p>Adopt strict and scalable Object-Oriented norms ensuring you write robust code ready for
+                            enterprise scale.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Thread Security</h3>
+                        <p>Understand complex multi-threaded challenges safely optimizing software for massive parallel
+                            environments.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-industry"></i></div>
+                        <h3>Horizontal Scaling</h3>
+                        <p>Collections structure mastery allows you to scale massive array data efficiently traversing
+                            trees and maps instantly.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-award"></i></div>
+                        <h3>Expert Credentials</h3>
+                        <p>Receive an industry-recognized certification heavily strengthening your CV towards major
+                            corporate interviews.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3>Career Readiness</h3>
+                        <p>Prepare for essential developer roles ranging from basic unit engineers to entry-level
+                            software architects.</p>
+                    </div>
+                </div>
+
+                <div class="outcomes-banner fade-in-up">
+                    <div class="outcomes-header">
+                        <h2>Learning Outcomes Guaranteed</h2>
+                        <p>By the end of this course, you'll be able to:</p>
+                    </div>
+                    <div class="outcomes-list">
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Write robust enterprise Java CLI applications from scratch</span>
+                        </div>
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Construct complex Object paradigms preventing technical-debt</span>
+                        </div>
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Implement precise generic collections managing rapid throughput data</span>
+                        </div>
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Easily conquer deep corporate Java developer interview rounds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Invest In Your Future</h2>
+                    <p>Join the best Core Java certification course and crack high-demand developer roles.</p>
+                </div>
+
+                <div class="pricing-card fade-in-up">
+                    <div class="popular-badge">
+                        <i class="fa-solid fa-sparkles"></i> Most Popular
+                    </div>
+
+                    <div class="pricing-header">
+                        <h3>Advanced Core Java Certificate Package</h3>
+                        <div class="price">Rs. 8,400 + GST</div>
+                        <p class="payment-note">60+ Hours of Dedicated Learning + Implementation</p>
+                    </div>
+
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Live, mentor-led interactive training</li>
+                        <li><i class="fa-solid fa-circle-check"></i> OOP fundamentals & real-world architecture refresh
+                        </li>
+                        <li><i class="fa-solid fa-circle-check"></i> Intensive 30-day structured learning</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Core Java + Multithreading essentials covered</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Hands-on projects with certification</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Resume & interview preparation support</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Lifetime access to course materials</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Active peer + mentor support group</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Focus on real-world coding challenges</li>
+                    </ul>
+
+                    <a href="#" class="btn btn-pricing">Enroll Now - Secure Your Success</a>
+
+                    <div class="cohort-info">
+                        <i class="fa-solid fa-calendar-days"></i> Next cohort starts March 1, 2026
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-stats">
+            <div class="container">
+                <div class="stats-wrapper fade-in-up">
+                    <div class="stat-card">
+                        <h2>Rs. 9L+</h2>
+                        <p>Average Salary in Bangalore</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>30+</h2>
+                        <p>Hours of Learning</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>100%</h2>
+                        <p>Practical Implementation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Clear your doubts about the Core Java program.</p>
+                </div>
+
+                <div class="faq-accordion fade-in-up">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What are the prerequisites for this course?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No prior programming knowledge is required. We start from the absolute basics of
+                                programming concepts and syntax before deep diving into Java architecture.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is Advance Java (Spring, Hibernate, Servlets) covered?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>This course specifically focuses purely on building a rock-solid 'Core Java' foundation
+                                first, addressing deep OOPs, Collections, and Threads. Advanced Java is highly
+                                recommended as a follow-up certification.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Why should I learn Core Java right now?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Java is deeply integrated into global enterprise architectures, banking backends, Android
+                                logic, and IoT systems. Having strong Core Java ensures lifetime backend employability.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Do we write code during learning?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our training is intensely practical. Concepts like Inheritance or Exception handling
+                                are immediately followed by hands-on IDE implementation.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Will I get certificate upon completion?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, post completion and successful evaluation, you will receive an industry-recognized
+                                Core Java certification that you can highlight on your career profiles.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <div class="container text-center fade-in-up">
+                <span class="cta-label">LET'S ENROLL NOW</span>
+                <h2>Be future ready, start learning</h2>
+                <a href="#" class="btn btn-primary btn-large cta-enroll-btn">Enroll Now</a>
+            </div>
+        </section>
+
+        <section class="compliances-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Our Compliances</h2>
+                </div>
+
+                <div class="compliances-wrapper fade-in-up">
+                    <div class="compliances-container">
+                        <div class="cert-grid">
+                            <div class="cert-item"><img src="assets/1.png" alt="CMMI Level 3 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/2.png" alt="ISO/IEC 20000 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/3.png" alt="ISO/IEC 27001 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/4.png" alt="ISO 9001 Compliance Certificate"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-pattern-overlay"></div>
+
+            <div class="request-bar">
+                <div class="container bar-content">
+                    <a href="https://wa.me/918799488096" class="btn-request">Request a Call Back</a>
+                    <div class="back-to-top" id="backToTop">
+                        <i class="fa-solid fa-angles-up"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-bg"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col company-info">
+                <div class="footer-logo">
+                    <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+                </div>
+                <p class="address">
+                    227, Axisbank Building, 4th Floor, 2nd Cross<br>
+                    Rd, Neeladri Nagar, Electronic City Phase I,<br>
+                    Bengaluru, Karnataka 560100
+                </p>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3>Quick Contact</h3>
+                <div class="contact-card">
+                    <div class="contact-text">
+                        <span class="contact-label">Talk to Our Expert !!</span>
+                        <span class="phone-number">(+91) 8799488096</span>
+                    </div>
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-col footer-links">
+                <h3>Internships</h3>
+                <ul>
+                    <li><a href="data-analytics.html"><i class="fa-solid fa-chevron-right"></i> Data Analytics</a></li>
+                    <li><a href="embedded-systems.html"><i class="fa-solid fa-chevron-right"></i> Embedded Systems</a>
+                    </li>
+                    <li><a href="iot-internship.html"><i class="fa-solid fa-chevron-right"></i> IoT Internship</a></li>
+                    <li><a href="vlsi-internship.html"><i class="fa-solid fa-chevron-right"></i> VLSI Internship</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Mobile Menu Toggle
+    const menuToggle = document.querySelector('.mobile-menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            // In a real app, we'd toggle a class on the nav-links
+            // and have CSS handle the mobile menu display.
+            alert('Mobile menu toggled!');
+        });
+    }
+
+    // Smooth reveal for animations
+    const faders = document.querySelectorAll('.fade-in-up');
+
+    const appearOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('appear');
+            observer.unobserve(entry.target);
+        });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+        // Many are already triggered by the CSS animation, 
+        // but this is good for scroll-based reveals if needed.
+        appearOnScroll.observe(fader);
+    });
+
+    // Button interactions
+    const enrollBtn = document.querySelector('.btn-primary');
+    const downloadBtn = document.querySelector('.btn-secondary');
+
+    if (enrollBtn) {
+        enrollBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Enroll Now clicked');
+            // Add a ripple effect or transition
+            enrollBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                enrollBtn.style.transform = '';
+                alert('Thank you for your interest! Redirecting to enrollment page...');
+            }, 200);
+        });
+    }
+
+    if (downloadBtn) {
+        downloadBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Download Syllabus clicked');
+            alert('Downloading syllabus... Please wait.');
+        });
+    }
+
+    // Scroll effect for header
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.style.padding = '0.5rem 0';
+            header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+        } else {
+            header.style.padding = '1rem 0';
+            header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+        }
+    });
+    // FAQ Accordion Toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        if (question) {
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Close all other items
+                faqItems.forEach(i => i.classList.remove('active'));
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        }
+    });
+
+    // Back to Top Functionality
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // Countdown Timer Logic
+    function updateCountdown() {
+        const targetDate = new Date("February 26, 2026 23:59:59").getTime();
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        if (difference > 0) {
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        } else {
+            // If countdown is finished
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hours").innerText = "00";
+            document.getElementById("minutes").innerText = "00";
+            document.getElementById("seconds").innerText = "00";
+        }
+    }
+
+    // Initial call and set interval
+    if (document.getElementById("days")) {
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    }
+});
+
+</script>
+    <script>
+/**
+ * =====================================================
+ *  SCROLL-TRIGGERED ANIMATION ENGINE
+ *  Shared across all pages for consistent UX.
+ * =====================================================
+ */
+(function () {
+    'use strict';
+
+    // ──────────────────────────────────────────────────
+    //  INJECT CSS (so pages don't need a separate block)
+    // ──────────────────────────────────────────────────
+    const css = `
+        /* ---- Scroll-Triggered Reveal ---- */
+        .scroll-hidden {
+            opacity: 0 !important;
+            transform: translateY(40px) !important;
+            transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1),
+                        transform 0.7s cubic-bezier(0.22,1,0.36,1);
+            animation: none !important;
+        }
+        .scroll-hidden.from-left  { transform: translateX(-60px) !important; }
+        .scroll-hidden.from-right { transform: translateX(60px)  !important; }
+        .scroll-hidden.from-bottom{ transform: translateY(60px)  !important; }
+        .scroll-hidden.scale-in   { transform: scale(0.85)       !important; }
+
+        .scroll-visible {
+            opacity: 1 !important;
+            transform: translateY(0) translateX(0) scale(1) !important;
+        }
+
+        /* Staggered children delays */
+        .stagger-children .scroll-visible:nth-child(1) { transition-delay: 0s; }
+        .stagger-children .scroll-visible:nth-child(2) { transition-delay: 0.1s; }
+        .stagger-children .scroll-visible:nth-child(3) { transition-delay: 0.15s; }
+        .stagger-children .scroll-visible:nth-child(4) { transition-delay: 0.2s; }
+        .stagger-children .scroll-visible:nth-child(5) { transition-delay: 0.25s; }
+        .stagger-children .scroll-visible:nth-child(6) { transition-delay: 0.3s; }
+
+        /* Roadmap card slide-in */
+        .roadmap-grid .roadmap-card.scroll-hidden {
+            transform: translateX(-50px) !important;
+        }
+        .roadmap-grid .roadmap-card.scroll-visible {
+            transform: translateX(0) !important;
+        }
+        .roadmap-grid .roadmap-card:nth-child(1) { transition-delay: 0s; }
+        .roadmap-grid .roadmap-card:nth-child(2) { transition-delay: 0.15s; }
+        .roadmap-grid .roadmap-card:nth-child(3) { transition-delay: 0.3s; }
+        .roadmap-grid .roadmap-card:nth-child(4) { transition-delay: 0.45s; }
+
+        /* Tech pills pop */
+        .tech-grid .tech-pill.scroll-hidden  { transform: scale(0.7) !important; }
+        .tech-grid .tech-pill.scroll-visible { transform: scale(1)   !important; }
+
+        /* Pricing card entrance */
+        .pricing-card.scroll-hidden  { transform: scale(0.9) translateY(30px) !important; }
+        .pricing-card.scroll-visible { transform: scale(1) translateY(0)      !important; }
+
+        /* Stat card bounce */
+        .stat-card.scroll-visible {
+            animation: _statBounce 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes _statBounce {
+            0%   { transform: translateY(20px); opacity: 0; }
+            60%  { transform: translateY(-8px); opacity: 1; }
+            100% { transform: translateY(0);    opacity: 1; }
+        }
+
+        /* Hero parallax helper */
+        .hero-background { transition: transform 0.1s linear; }
+
+        /* Reading progress bar */
+        #sa-progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px; z-index: 9999;
+            background: linear-gradient(90deg, #FFC107, #ff6f00);
+            width: 0%; transition: width 0.05s linear; pointer-events: none;
+        }
+
+        /* Index page specific visual-grid */
+        .visual-grid .dashboard-mockup.scroll-hidden {
+            transform: perspective(1000px) rotateY(-15deg) translateY(30px) !important;
+        }
+        .visual-grid .dashboard-mockup.scroll-visible {
+            transform: perspective(1000px) rotateY(-5deg) translateY(0) !important;
+        }
+    `;
+
+    const styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    // ──────────────────────────────────────────────────
+    //  1. SCROLL REVEAL — IntersectionObserver based
+    // ──────────────────────────────────────────────────
+    const revealSelectors = [
+        '.badge',
+        '.hero h1',
+        '.hero .description',
+        '.hero .cta-group',
+        '.info-card',
+        '.stats-bar',
+        '.section-header',
+        '.feature-card',
+        '.da-left-panel',
+        '.da-right-panel',
+        '.da-service-card',
+        '.roadmap-card',
+        '.roadmap-cta',
+        '.tech-stack-container',
+        '.tech-pill',
+        '.choose-card',
+        '.hiring-companies-section',
+        '.pricing-card',
+        '.stat-card',
+        '.final-cta .container',
+        '.compliances-wrapper',
+        '.cert-item',
+        // Index page specific
+        '.visual-grid',
+        '.dashboard-mockup',
+        '.mockup-overlay',
+        '.about-highlight',
+        '.testimonial-card',
+        '.faq-item',
+        // Course detail pages
+        '.course-card',
+        '.pricing-table',
+        '.benefit-card'
+    ];
+
+    // Mark below-fold elements as hidden
+    revealSelectors.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.85) {
+                el.classList.add('scroll-hidden');
+            }
+        });
+    });
+
+    // Apply directional classes
+    document.querySelectorAll('.da-left-panel').forEach(function (el) { el.classList.add('from-left'); });
+    document.querySelectorAll('.da-right-panel').forEach(function (el) { el.classList.add('from-right'); });
+    document.querySelectorAll('.pricing-card').forEach(function (el) { el.classList.add('scale-in'); });
+    document.querySelectorAll('.tech-pill').forEach(function (el) { el.classList.add('scale-in'); });
+
+    // Mark stagger parents
+    var staggerParents = '.features-grid, .choose-grid, .da-cards-stack, .cert-grid, .tech-grid, .course-grid';
+    document.querySelectorAll(staggerParents).forEach(function (el) {
+        el.classList.add('stagger-children');
+    });
+
+    // Create observer
+    var scrollObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('scroll-hidden');
+                entry.target.classList.add('scroll-visible');
+                scrollObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.scroll-hidden').forEach(function (el) {
+        scrollObserver.observe(el);
+    });
+
+    // ──────────────────────────────────────────────────
+    //  2. COUNTER-UP — animated stat numbers
+    // ──────────────────────────────────────────────────
+    function animateCounter(el, target, suffix, duration) {
+        var isDecimal = target % 1 !== 0;
+        var startTime = performance.now();
+        function tick(now) {
+            var progress = Math.min((now - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 4);
+            var current = eased * target;
+            if (isDecimal) {
+                el.textContent = current.toFixed(1) + suffix;
+            } else {
+                el.textContent = Math.floor(current).toLocaleString() + suffix;
+            }
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+
+    var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var el = entry.target;
+                var text = el.textContent.trim();
+                var num = parseFloat(text.replace(/[^0-9.]/g, ''));
+                var suffix = text.replace(/[0-9.,]/g, '');
+                if (!isNaN(num)) {
+                    animateCounter(el, num, suffix, 1800);
+                }
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-card h2').forEach(function (c) {
+        counterObserver.observe(c);
+    });
+
+    // ──────────────────────────────────────────────────
+    //  3. HERO PARALLAX — subtle depth on scroll
+    // ──────────────────────────────────────────────────
+    var heroBg = document.querySelector('.hero-background');
+    var ticking = false;
+
+    function onScroll() {
+        if (!ticking) {
+            requestAnimationFrame(function () {
+                var scrollY = window.pageYOffset;
+                if (heroBg && scrollY < window.innerHeight) {
+                    heroBg.style.transform = 'translateY(' + (scrollY * 0.25) + 'px)';
+                }
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ──────────────────────────────────────────────────
+    //  4. READING PROGRESS BAR
+    // ──────────────────────────────────────────────────
+    var pBar = document.createElement('div');
+    pBar.id = 'sa-progress-bar';
+    document.body.appendChild(pBar);
+
+    window.addEventListener('scroll', function () {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (docH > 0) {
+            pBar.style.width = ((window.pageYOffset / docH) * 100) + '%';
+        }
+    }, { passive: true });
+
+})();
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,2055 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Engineering | Advanced Certification</title>
+    <meta name="description"
+        content="Transform from Python developer to Agentic AI Engineer. Advanced Certification in Agentic AI Engineering.">
+    <style>
+        /* --- root and global styles from style.css --- */
+        :root {
+            --primary-color: #FFC107;
+            --primary-hover: #E5AC00;
+            --bg-dark: #0A0E17;
+            --navy-blue: #0A0C2B;
+            --card-bg: rgba(26, 34, 52, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-white: #FFFFFF;
+            --text-gray: #B0B8C4;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Utility Classes --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-white);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-white);
+            transform: translateY(-3px);
+        }
+
+        .btn-navy {
+            background-color: #0A0C2B;
+            color: var(--text-white);
+            padding: 0.7rem 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-navy:hover {
+            background-color: #12164A;
+            transform: translateY(-2px);
+        }
+
+        /* --- Hiring Section Styles --- */
+        .hiring-companies-section {
+            margin-top: 6rem;
+            padding: 6rem 3rem;
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .hire-title {
+            font-size: 2.2rem;
+            color: #0b121c;
+            margin-bottom: 4rem;
+            font-weight: 800;
+        }
+
+        .company-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .company-logo-item {
+            flex: 0 0 calc(20% - 2rem);
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .company-logo-item img {
+            max-width: 100%;
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .company-logo-item:hover {
+            transform: translateY(-10px) scale(1.08);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background-color: var(--navy-blue);
+            padding: 0.4rem 0;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #0A0C2B;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 1rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li a {
+            padding: 0.75rem 1.5rem;
+            color: #555 !important;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .nav-buttons .btn {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.9rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            padding: 6rem 0 8rem;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(100% 100% at 0% 0%, #0D1B3E 0%, #030712 100%);
+            transition: transform 0.1s linear;
+        }
+
+        .da-hero-bg {
+            background: linear-gradient(rgba(13, 27, 62, 0.85), rgba(3, 7, 18, 0.95)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+        }
+
+        /* Rotating circles */
+        .hero-background::after,
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .hero-background::after {
+            width: 600px;
+            height: 600px;
+            animation: rotate 60s linear infinite;
+        }
+
+        .hero-background::before {
+            width: 850px;
+            height: 850px;
+            animation: rotate 90s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translateY(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-50%) rotate(360deg);
+            }
+        }
+
+        .ai-watermark {
+            position: absolute;
+            bottom: 5%;
+            right: 10%;
+            font-size: 30rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .glow-effect {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.05) 0%, transparent 70%);
+            filter: blur(50px);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .badge span {
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary-color);
+        }
+
+        .description {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-cards {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            width: 100%;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            min-width: 320px;
+            transition: var(--transition);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        .icon-box i {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- Unique Features --- */
+        .unique-features {
+            background-color: #F8F9FA;
+            padding: 2rem 0 2rem;
+            color: #000;
+        }
+
+        .stats-bar {
+            background: #fff;
+            padding: 1.5rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            margin-top: -5.5rem;
+            position: relative;
+            z-index: 20;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-icon {
+            font-size: 1.6rem;
+            color: #0d6efd;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 0.2rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .section-header {
+            max-width: 850px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #000;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid #E9ECEF;
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background-color: #8FD8D8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #000;
+            font-size: 1.3rem;
+        }
+
+        .feature-icon img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon img {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Overview Section --- */
+        .what-is-da {
+            padding: 2rem 0 8rem;
+            background-color: #f8faff;
+            color: #333;
+        }
+
+        .section-main-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            color: #0b121c;
+            text-align: center;
+        }
+
+        .da-dual-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: flex-start;
+        }
+
+        .da-left-panel h3,
+        .da-right-panel h3 {
+            font-size: 1.8rem;
+            color: #0b121c;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .da-left-panel p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 2.5rem;
+        }
+
+        .da-image-showcase {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .da-image-showcase img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .da-image-showcase:hover img {
+            transform: scale(1.03);
+        }
+
+        .da-cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .da-service-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .da-service-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-color: rgba(45, 156, 219, 0.3);
+        }
+
+        .da-service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .da-service-icon img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .da-service-info h4 {
+            margin-bottom: 0.4rem;
+            font-size: 1.2rem;
+            color: #0b121c;
+        }
+
+        .da-service-info p {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0;
+        }
+
+        /* --- Roadmap --- */
+        .curriculum-roadmap {
+            background-color: #fff;
+            padding: 8rem 0;
+        }
+
+        .roadmap-container {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .roadmap-grid {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .roadmap-cta {
+            flex: 0 0 420px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .cta-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E9ECEF;
+            color: #333;
+        }
+
+        .cta-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #000;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .timer-item {
+            text-align: center;
+        }
+
+        .timer-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .timer-box {
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0d6efd;
+            border-radius: 12px;
+        }
+
+        .inquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #E9ECEF;
+            background: #F8F9FA;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .phone-input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            border-radius: 10px;
+            padding: 0 0.8rem;
+        }
+
+        .phone-input-group .country-code {
+            border: none;
+            background: none;
+            padding: 0.9rem 0;
+            width: 50px;
+            font-weight: 600;
+        }
+
+        .btn-advisor {
+            background-color: #0d6efd;
+            color: #fff;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .roadmap-card {
+            background: #fff;
+            border: 1px solid #E9ECEF;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .roadmap-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .roadmap-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--navy-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+
+        .week-label {
+            display: block;
+            color: #0d6efd;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .roadmap-title-area h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #000;
+        }
+
+        .roadmap-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .roadmap-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .roadmap-list li i {
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+
+        .tech-stack-container {
+            background-color: #1a3ab2;
+            padding: 4rem;
+            border-radius: 24px;
+            margin-top: 6rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .tech-pill {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- Why Choose & Pricing --- */
+        .why-choose {
+            background: radial-gradient(circle at 50% 50%, #1e4bd6 0%, #0d2a8c 100%);
+            padding: 8rem 0;
+            color: #fff;
+            position: relative;
+        }
+
+        .choose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .choose-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            transition: var(--transition);
+        }
+
+        .outcomes-banner {
+            background-color: var(--primary-color);
+            border-radius: 30px;
+            padding: 4rem;
+            color: #000;
+            text-align: center;
+        }
+
+        .outcomes-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .pricing-section {
+            background-color: #fff;
+            padding: 8rem 0;
+            color: #000;
+        }
+
+        .pricing-card {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            background: #fff;
+            border: 3px solid #638ef9;
+            border-radius: 24px;
+            padding: 4rem;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .btn-pricing {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(90deg, #2563eb 0%, #1e3a8a 100%);
+            color: #fff !important;
+            padding: 1.25rem;
+            border-radius: 12px;
+            font-weight: 700;
+            width: 100%;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        /* --- FAQ & Footer --- */
+        .faq-section {
+            background-color: #f9fafb;
+            padding: 8rem 0;
+            color: #000;
+        }
+
+        .faq-item {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            padding-bottom: 1.5rem;
+        }
+
+        .final-cta {
+            padding: 12rem 0;
+            background: linear-gradient(rgba(5, 6, 20, 0.85), rgba(5, 6, 20, 0.85)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover;
+            text-align: center;
+        }
+
+        .compliances-section {
+            background-color: var(--navy-blue);
+            padding: 6rem 0 12rem;
+            position: relative;
+        }
+
+        .compliances-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 40px;
+            padding: 4rem 3rem;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        .main-footer {
+            background-color: #050614;
+            padding: 8rem 0 4rem;
+            color: #fff;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 0.5fr;
+            gap: 6rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* --- Scroll Reveal Effects --- */
+        .scroll-hidden {
+            opacity: 0 !important;
+            transform: translateY(40px) !important;
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .scroll-visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* --- Responsive Helpers --- */
+        @media (max-width: 992px) {
+
+            .da-dual-layout,
+            .footer-grid,
+            .pricing-card {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid,
+            .choose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .features-grid,
+            .choose-grid,
+            .outcomes-list,
+            .roadmap-list,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <div class="contact-info">
+                    <span>For Whatsapp & Call : +91 8799488096</span>
+                </div>
+                <div class="course-info">
+                    <span>Agentic AI Course in Bangalore</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">IETM Level 4</a></li>
+                        <li><a href="#">CBT Development</a></li>
+                        <li><a href="#">AR/VR Solutions</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Internships <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html">AI Internship</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="embedded-systems.html">Embedded Systems</a></li>
+                        <li><a href="iot-internship.html">IoT Internship</a></li>
+                        <li><a href="vlsi-internship.html">VLSI Internship</a></li>
+                        <li><a href="python-fullstack.html">Python Full Stack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">All Courses <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html" class="active">Agentic AI</a></li>
+                        <li><a href="data-analytics.html">Data Analytics</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="data-science.html">Data Science</a></li>
+                        <li><a href="machine-learning.html">Machine Learning</a></li>
+                        <li><a href="python-fullstack.html">Python Fullstack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Gallery</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-navy">Register Now</a>
+                <a href="#" class="btn btn-navy">Login</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-background">
+                <div class="circuit-pattern"></div>
+                <div class="glow-effect"></div>
+                <div class="ai-watermark">AI</div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="badge fade-in">
+                    <span>ðŸš€ v2.0 Curriculum Now Available</span>
+                </div>
+
+                <h1 class="fade-in-up">
+                    Advanced Certification in <br>
+                    <span class="highlight">Agentic AI Engineering</span>
+                </h1>
+
+                <p class="description fade-in-up delay-1">
+                    Transform from Python developer to Agentic AI Engineer. Build
+                    autonomous agents, master state management with LangGraph, and
+                    deploy production-ready AI system.
+                </p>
+
+                <div class="cta-group fade-in-up delay-2">
+                    <a href="#" class="btn btn-primary">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-secondary">Download Syllabus <i class="fa-solid fa-download"></i></a>
+                </div>
+
+                <div class="info-cards fade-in-up delay-3">
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>3 Months Duration</h3>
+                            <p>6-8 Contact Hours/Week</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Certification</h3>
+                            <p>Industry Recognized</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>ILT Format</h3>
+                            <p>Instructor-Led Training</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="unique-features">
+            <div class="container">
+                <!-- Stats Bar -->
+                <div class="stats-bar fade-in-up">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Learning Format</p>
+                            <h4 class="stat-value">On-site and Live Sessions</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Cohort Starts On</p>
+                            <h4 class="stat-value">March 2026</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Course Duration</p>
+                            <h4 class="stat-value">3 Months</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Heading -->
+                <div class="section-header text-center fade-in-up">
+                    <h2>What Makes This Course Unique</h2>
+                    <p>Unlike Standard LLM courses focused on simple Chatbots, this curriculum emphasizes autonomous
+                        agents, tool use, state management, and production observability</p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/3593/3593452.png"
+                                alt="Reasoning"></div>
+                        <h3>Multi-Agent Systems</h3>
+                        <p>Design Systems where Specialized agents collaborated using langGraph for complex task
+                            orchestration.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/2641/2641409.png"
+                                alt="Tool Use"></div>
+                        <h3>Advanced RAG</h3>
+                        <p>Build retrieval pipeline evaluated for accuracy using RAGAS with hybrid search and
+                            re-ranking.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/3208/3208726.png"
+                                alt="Orchestration"></div>
+                        <h3>Production Observability</h3>
+                        <p>Integrate tracing and debugging tools (LangSmith) to monitor agent decision-making in
+                            real-time</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/944/944039.png"
+                                alt="Autonomous"></div>
+                        <h3>Secure Deployment</h3>
+                        <p>Implement sandboxed code execution environment for data analysis agents in production.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/3201/3201558.png"
+                                alt="Code"></div>
+                        <h3>Autonomous Agents</h3>
+                        <p>Moved beyond chatbots to build deterministic, auditable, and fault-tolerant AI systems.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/3593/3593452.png"
+                                alt="Projects"></div>
+                        <h3>Hands-On Projects</h3>
+                        <p>Complete 3 major projects and a capstone, building real-world production-ready applications.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="what-is-da">
+            <div class="container">
+                <h2 class="text-center section-main-title">Agentic AI Overview</h2>
+
+                <div class="da-dual-layout">
+                    <!-- Left Side: Text + Large Image -->
+                    <div class="da-left-panel fade-in-up">
+                        <h3>Core Concepts & Frameworks</h3>
+                        <p>Our program is built on the most advanced agentic frameworks used by leading AI labs. We
+                            teach you to
+                            build autonomous, stateful AI agents that can reason, use tools, and collaborate to solve
+                            complex
+                            real-world problems.</p>
+
+                        <div class="da-image-showcase">
+                            <img src="assets/Data analytics.jpeg" alt="Professional Agentic AI Training">
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Vertical List of Cards -->
+                    <div class="da-right-panel fade-in-up delay-1">
+                        <h3>Critical AI Agent Capabilities</h3>
+                        <div class="da-cards-stack">
+                            <div class="da-service-card">
+                                <div class="da-service-icon"><img
+                                        src="https://cdn-icons-png.flaticon.com/512/3593/3593452.png" alt="Reasoning">
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Reasoning & Planning</h4>
+                                    <p>Agents that can break down complex tasks into manageable sub-goals.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon"><img
+                                        src="https://cdn-icons-png.flaticon.com/512/2641/2641409.png" alt="Tool Use">
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Tool Use & Interactivity</h4>
+                                    <p>Enabling agents to interact with APIs, databases, and local file systems.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon"><img
+                                        src="https://cdn-icons-png.flaticon.com/512/3208/3208726.png"
+                                        alt="Orchestration">
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Multi-Agent Orchestration</h4>
+                                    <p>Designing systems where specialized agents collaborate to achieve a goal.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon"><img
+                                        src="https://cdn-icons-png.flaticon.com/512/944/944039.png" alt="Autonomous">
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Autonomous Actions</h4>
+                                    <p>Self-correcting AI systems that can execute code and refine outputs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="curriculum-roadmap">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Complete Curriculum Roadmap</h2>
+                    <p>A Structured 6-week journey from structured intelligence to production deployment with hands-on
+                        projects at every stage.</p>
+                </div>
+
+                <div class="roadmap-container">
+                    <div class="roadmap-grid">
+                        <!-- Module 1 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-book-open"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Week 1</span>
+                                    <h3>Module 1: Structured Intelligence & Observability</h3>
+                                </div>
+                                                            </div>
+                            <p class="module-desc">Master Structured outputs with Pydantic, integrate LangSmith tracing,
+                                advanced prompt architecture, and asynco patterns.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Structured Output Engineering with
+                                    Instructor
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Observability & Tracing with LangSmith
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Advanced Prompt Architecture & A/B
+                                    testing
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Asyncio & Streaming Patterns</li>
+                            </ul>
+                        </div>
+
+                        <!-- Module 2 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-snowflake"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Week 2</span>
+                                    <h3>Module 2: Advanced Retrieval (RAG)</h3>
+                                </div>
+                                                            </div>
+                            <p class="module-desc">Build hallucination-resistant Knowledge bases with metric-driven
+                                evaluation, hybrid search, and re-ranking strategies.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Advanced Indexing & HyDE Strategies</li>
+                                <li><i class="fa-regular fa-circle-check"></i> RAG Evaluation with RAGAS</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Hybrid Search & Re-ranking with
+                                    Cross-Encoders</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Project-1: The Auditable Assistant</li>
+                            </ul>
+                        </div>
+
+                        <!-- Module 3 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-code-branch"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Week 3-4</span>
+                                    <h3>Module 3: State Machines & Control Flow</h3>
+                                </div>
+                                                            </div>
+                            <p class="module-desc">Move beyond fragile chains to robust, cyclic state graphs using
+                                LangGraph
+                                with conditional routing and self-correction.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Graph Theory for Agents (Nodes, Edges,
+                                    Routing)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Cyclic Graphs & Self-Correction Loops
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Human-in-the-Loop (HITL) Workflows</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Project-2: The Supervisor Agent</li>
+                            </ul>
+                        </div>
+
+                        <!-- Module 4 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-wrench"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Week 4-5</span>
+                                    <h3>Module 4: Tool Use & Autonomous Actions</h3>
+                                </div>
+                                                            </div>
+                            <p class="module-desc">Give agents the ability to interact with APIs, databases, and
+                                executes
+                                code in secure sandboxed environments.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Robust Tool Engineering & Error Handling
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Dynamic Tool Selection from Large
+                                    Libraries
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Secure Code Interpreter Implementation
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Project-3: The Data Scientist Agent</li>
+                            </ul>
+                        </div>
+
+                        <!-- Module 5 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-rocket"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Week 6</span>
+                                    <h3>Module 5: Capstone & Production Deployment</h3>
+                                </div>
+                                                            </div>
+                            <p class="module-desc">Build and deploy "The Omni-Assistant" with full observability,
+                                streaming
+                                UI, and automated CI/CD evaluation pipeline.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Semantic Router Architecture</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Persistence Layer with
+                                    PostgresCheckpointer
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Final Capstone: The Omni_Assistant</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Production Deployment & CI/CD</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-cta fade-in-up">
+                        <div class="cta-card">
+                            <h2>Admissions Close On 26<sup>th</sup> Feb</h2>
+
+                            <div class="countdown-container" id="countdown">
+                                <div class="timer-item">
+                                    <span class="timer-label">Days</span>
+                                    <div class="timer-box" id="days">03</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Hours</span>
+                                    <div class="timer-box" id="hours">06</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Minutes</span>
+                                    <div class="timer-box" id="minutes">54</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Seconds</span>
+                                    <div class="timer-box" id="seconds">35</div>
+                                </div>
+                            </div>
+
+                            <form class="inquiry-form">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Name*" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Email*" required>
+                                </div>
+                                <div class="form-group phone-input-group">
+                                    <select class="country-code">
+                                        <option value="IN">IN</option>
+                                        <option value="US">US</option>
+                                        <option value="UK">UK</option>
+                                    </select>
+                                    <span>+91</span>
+                                    <input type="tel" placeholder="Phone Number*" required>
+                                </div>
+                                <div class="radio-group">
+                                    <span>Inquiry for :</span>
+                                    <div class="radio-items">
+                                        <label class="radio-item">
+                                            <input type="radio" name="inquiry_type" value="student" checked> Student
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="inquiry_type" value="professional"> Professional
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="privacy-rm-ai" required>
+                                    <label for="privacy-rm-ai">By providing your contact details, you agree to our <a
+                                            href="#">Privacy Policy</a></label>
+                                </div>
+                                <button type="submit" class="btn-advisor">Talk to Our Advisor</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Section -->
+                <div class="tech-stack-container fade-in-up">
+                    <h3>Technology Stack You'll Master</h3>
+                    <div class="tech-grid">
+                        <span class="tech-pill">LangChain</span>
+                        <span class="tech-pill">LangGraph</span>
+                        <span class="tech-pill">LangSmith</span>
+                        <span class="tech-pill">Streamlit</span>
+                        <span class="tech-pill">Instructor</span>
+                        <span class="tech-pill">Pydantic</span>
+                        <span class="tech-pill">ChromaDB</span>
+                        <span class="tech-pill">HuggingFace</span>
+                        <span class="tech-pill">FAISS</span>
+                        <span class="tech-pill">RAGAS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-choose">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Why Choose This Program</h2>
+                    <p class="text-white-50">More than just a course - this is your pathway to becoming an expert in the
+                        fastest-growing filed in AI.</p>
+                </div>
+
+                <div class="choose-grid">
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-compact-disc"></i></div>
+                        <h3>Career Transformation</h3>
+                        <p>Transistion from Python developer to sought-after Agentic AI Engineer with production-ready
+                            skills.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Hands-On Learning</h3>
+                        <p>Build 3 major projects plus a comprehensive capstone that you can showcase in your portfolio.
+                        </p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-users-gear"></i></div>
+                        <h3>Expert Mentorship</h3>
+                        <p>Learn directly from industry veterans with 48 hours of instructor-led training and support.
+                        </p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Production Focus</h3>
+                        <p>Go beyond tutorials - learn to build deterministic, auditable, and fault-tolerant AI systems.
+                        </p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-award"></i></div>
+                        <h3>Industry Certification</h3>
+                        <p>Earn a recognized certification that validates your expertise in Agentic AI Engineering.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Job-Ready Skills</h3>
+                        <p>Master the tools and frameworks that top companies are actively seeking in AI Engineers.</p>
+                    </div>
+                </div>
+
+                <div class="outcomes-banner fade-in-up">
+                    <div class="outcomes-header">
+                        <h2>Learning Outcomes Guaranteed</h2>
+                        <p>By the end of this course, you'll be able to:</p>
+                    </div>
+                    <div class="outcomes-list">
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Architeture multi-agent systems using LangGraph</span>
+                        </div>
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Implement robst RAG with RAGAS evaluation</span>
+                        </div>
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Ensure observability with LangSmith tracing</span>
+                        </div>
+                        <div class="outcome-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Deploy securely with sandboxed envirnments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hiring-companies-section fade-in-up">
+                    <h3 class="text-center hire-title">Top Companies Hiring Agentic AI Professionals in 2025</h3>
+                    <div class="company-logos">
+                        <div class="company-logo-item"><img src="assets/Microsoft.png" alt="Microsoft"></div>
+                        <div class="company-logo-item"><img src="assets/amazon.png" alt="Amazon"></div>
+                        <div class="company-logo-item"><img src="assets/google.png" alt="Google"></div>
+                        <div class="company-logo-item"><img src="assets/HDFC.jpg" alt="HDFC Bank"></div>
+                        <div class="company-logo-item"><img src="assets/ICICI.png" alt="ICICI Bank"></div>
+                        <div class="company-logo-item"><img src="assets/J P Morgan.png" alt="J.P.Morgan"></div>
+                        <div class="company-logo-item"><img src="assets/walmart.png" alt="Walmart"></div>
+                        <div class="company-logo-item"><img src="assets/Reliance.png" alt="Reliance"></div>
+                        <div class="company-logo-item"><img src="assets/Jio.jpg" alt="Jio"></div>
+                        <div class="company-logo-item"><img src="assets/airtel.png" alt="Airtel"></div>
+                        <div class="company-logo-item"><img src="assets/tcs.png" alt="TCS"></div>
+                        <div class="company-logo-item"><img src="assets/KPGM.jpg" alt="KPMG"></div>
+                        <div class="company-logo-item"><img src="assets/Ey.png" alt="EY"></div>
+                        <div class="company-logo-item"><img src="assets/Goldman Sachs.png" alt="Goldman Sachs"></div>
+                        <div class="company-logo-item"><img src="assets/Accenture.png" alt="Accenture"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="pricing-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Invest In Your Future</h2>
+                    <p>Transform your career with comprehensive training and lifetime access to our course update.</p>
+                </div>
+
+                <div class="pricing-card fade-in-up">
+                    <div class="popular-badge">
+                        <i class="fa-solid fa-sparkles"></i> Most Popular
+                    </div>
+
+                    <div class="pricing-header">
+                        <h3>Complete Certificate Package</h3>
+                        <div class="price">Rs. 60,000/- + GST</div>
+                        <p class="payment-note">One-time Payment * Flexible Payments Plans Available</p>
+                    </div>
+
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-circle-check"></i> 90-Hours of Instructor-Led Training</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Access to all course materials & recordings</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 3 hands-on projects + capstone</li>
+                        <li><i class="fa-solid fa-circle-check"></i> LangSmith & API credits include</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Private Discord community access</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Certificate of completion</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 6 months post-course support</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Career guidance & mentorship</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Lifetime access to course updates</li>
+                    </ul>
+
+                    <a href="#" class="btn btn-pricing">Enroll Now - Secure your Spot</a>
+
+                    <div class="cohort-info">
+                        <i class="fa-solid fa-calendar-days"></i> Next cohort starts March 1, 2026
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-stats">
+            <div class="container">
+                <div class="stats-wrapper fade-in-up">
+                    <div class="stat-card">
+                        <h2>100+</h2>
+                        <p>Engineers Certified</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>4.9/5</h2>
+                        <p>Average Ratings</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>96%</h2>
+                        <p>Completion Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Everything you need to know about the Agentic AI Engineering program.</p>
+                </div>
+
+                <div class="faq-accordion fade-in-up">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What are the prerequisites for this course?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Basic proficiency in Python and familiarity with LLM concepts (like ChatGPT) is
+                                recommended. We'll cover the advanced orchestration frameworks like LangGraph from
+                                scratch.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How is this different from other LLM courses?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Unlike standard courses focused on simple chatbots, this curriculum emphasizes
+                                autonomous agents, multi-agent orchestration with LangGraph, state management, and
+                                production-grade observability.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What Kind of projects will I build?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You will build three major production-ready projects: The Auditable Assistant
+                                (Advanced RAG), The Supervisor Agent (State Machines), and The Data Scientist Agent
+                                (Tool Use), plus a massive Final Capstone.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is the course live or pre-recorded?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>This is an Instructor-Led Training (ILT) format with live sessions to ensure hands-on
+                                learning and real-time doubt clearing. However, all sessions are recorded for your
+                                lifetime review.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Will I receive a Certificate?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, upon successful completion of the course and the final capstone project, you
+                                will receive an industry-recognized "Advanced Certification in Agentic AI
+                                Engineering."</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What If I miss a live session?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No worries! Every live session is recorded and uploaded to your student portal within
+                                24 hours. You'll have lifetime access to these recordings to learn at your own pace.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Are there any additional costs?</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>None at all. Your course fee includes all necessary API credits for the projects,
+                                access to LangSmith for tracing, and all cloud-based sandboxed environments used
+                                during the program.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+        </section>
+        <section class="final-cta">
+            <div class="container text-center fade-in-up">
+                <span class="cta-label">LET'S ENROLL NOW</span>
+                <h2>Be future ready, start learning</h2>
+                <a href="#" class="btn btn-primary btn-large cta-enroll-btn">Enroll Now</a>
+            </div>
+        </section>
+
+        <section class="compliances-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Our Compliances</h2>
+                </div>
+
+                <div class="compliances-wrapper fade-in-up">
+                    <div class="compliances-container">
+                        <div class="cert-grid">
+                            <div class="cert-item"><img src="assets/1.png" alt="CMMI Level 3 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/2.png" alt="ISO/IEC 20000 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/3.png" alt="ISO/IEC 27001 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/4.png" alt="ISO 9001 Compliance Certificate"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-pattern-overlay"></div>
+
+            <div class="request-bar">
+                <div class="container bar-content">
+                    <a href="https://wa.me/918799488096" class="btn-request">Request a Call Back</a>
+                    <div class="back-to-top" id="backToTop">
+                        <i class="fa-solid fa-angles-up"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-bg"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col company-info">
+                <div class="footer-logo">
+                    <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+                </div>
+                <p class="address">
+                    227, Axisbank Building, 4th Floor, 2nd Cross<br>
+                    Rd, Neeladri Nagar, Electronic City Phase I,<br>
+                    Bengaluru, Karnataka 560100
+                </p>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3>Quick Contact</h3>
+                <div class="contact-card">
+                    <div class="contact-text">
+                        <span class="contact-label">Talk to Our Expert !!</span>
+                        <span class="phone-number">(+91) 8799488096</span>
+                    </div>
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-col footer-links">
+                <h3>Internships</h3>
+                <ul>
+                    <li><a href="data-analytics.html"><i class="fa-solid fa-chevron-right"></i> Data Analytics</a></li>
+                    <li><a href="embedded-systems.html"><i class="fa-solid fa-chevron-right"></i> Embedded Systems</a>
+                    </li>
+                    <li><a href="iot-internship.html"><i class="fa-solid fa-chevron-right"></i> IoT Internship</a></li>
+                    <li><a href="vlsi-internship.html"><i class="fa-solid fa-chevron-right"></i> VLSI Internship</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* --- Combined JS Code --- */
+
+        // Intersection Observer reveal logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. SCROLL REVEAL ENGINE
+            const revealSelectors = [
+                '.badge', '.hero h1', '.hero .description', '.hero .cta-group', '.info-card',
+                '.stats-bar', '.section-header', '.feature-card', '.da-left-panel', '.da-right-panel',
+                '.da-service-card', '.roadmap-card', '.roadmap-cta', '.tech-stack-container',
+                '.tech-pill', '.choose-card', '.hiring-companies-section', '.pricing-card',
+                '.stat-card', '.final-cta .container', '.compliances-wrapper', '.cert-item', '.faq-item'
+            ];
+
+            const observerOptions = {
+                threshold: 0.12,
+                rootMargin: '0px 0px -60px 0px'
+            };
+
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('scroll-visible');
+                        scrollObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealSelectors.forEach(sel => {
+                document.querySelectorAll(sel).forEach(el => {
+                    el.classList.add('scroll-hidden');
+                    scrollObserver.observe(el);
+                });
+            });
+
+            // 2. HEADER INTERACTION
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.padding = '0.4rem 0';
+                    header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+                } else {
+                    header.style.padding = '0.8rem 0';
+                    header.style.boxShadow = 'none';
+                }
+            });
+
+            // 3. FAQ ACCORDION
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                if (question) {
+                    question.addEventListener('click', () => {
+                        const isActive = item.classList.contains('active');
+                        faqItems.forEach(i => i.classList.remove('active'));
+                        if (!isActive) item.classList.add('active');
+                    });
+                }
+            });
+
+            // 4. COUNTDOWN TIMER
+            function updateCountdown() {
+                const targetDate = new Date("February 26, 2026 23:59:59").getTime();
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    if (document.getElementById("days")) {
+                        document.getElementById("days").innerText = String(days).padStart(2, '0');
+                        document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                        document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                        document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+                    }
+                }
+            }
+            if (document.getElementById("days")) {
+                setInterval(updateCountdown, 1000);
+                updateCountdown();
+            }
+
+            // 5. BACK TO TOP
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // 6. COUNTER ANIMATION (Used for stat cards)
+            function animateCounter(el, target, suffix, duration = 1800) {
+                let start = null;
+                const step = (timestamp) => {
+                    if (!start) start = timestamp;
+                    const progress = Math.min((timestamp - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 4);
+                    const current = eased * target;
+                    el.textContent = Math.floor(current).toLocaleString() + suffix;
+                    if (progress < 1) window.requestAnimationFrame(step);
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const text = el.textContent.trim();
+                        const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+                        const suffix = text.replace(/[0-9.,]/g, '');
+                        if (!isNaN(num)) animateCounter(el, num, suffix);
+                        counterObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.stat-card h2').forEach(c => counterObserver.observe(c));
+        });
+    </script>
+
+</body>
+
+</html>

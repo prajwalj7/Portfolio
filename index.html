@@ -1,0 +1,1377 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Li-Mat Soft Solutions | Future-Ready Courses for Students & Professionals</title>
+    <meta name="description"
+        content="Upgrade your skills with industry-focused courses designed for students and working professionals. From Cyber Security to Digital Technologies, our hands-on training programs help you build real-world expertise.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts: Montserrat & Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================================================
+           HOME PAGE â€” HERO & SECTIONS
+           ============================================================ */
+
+        /* ---------- Hero Section ---------- */
+        .home-hero {
+            position: relative;
+            min-height: 92vh;
+            background: linear-gradient(135deg, #e8f4fd 0%, #f0f4ff 30%, #fdf6ee 70%, #fef3e2 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 2rem 0 0;
+        }
+
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(0, 198, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .home-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .home-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding-bottom: 2rem;
+        }
+
+        /* --- Left Column --- */
+        .hero-left {
+            padding-right: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        .hero-left h1 {
+            font-family: var(--font-heading);
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.15;
+            color: #0b121c;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-left .hero-description {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.7;
+            max-width: 520px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-enroll {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #0b121c;
+            color: #fff;
+            padding: 0.85rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid #0b121c;
+        }
+
+        .btn-enroll:hover {
+            background: #1a2332;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(11, 18, 28, 0.25);
+        }
+
+        .btn-enroll i {
+            font-size: 0.9rem;
+        }
+
+        .btn-know-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: transparent;
+            color: #0b121c;
+            padding: 0.85rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid #d0d5dd;
+        }
+
+        .btn-know-more:hover {
+            border-color: #0b121c;
+            transform: translateY(-2px);
+        }
+
+        .btn-know-more .play-icon {
+            width: 28px;
+            height: 28px;
+            background: #0b121c;
+            color: #fff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        /* --- Right Column --- */
+        .hero-right {
+            position: relative;
+            min-height: 480px;
+        }
+
+        /* Floating decorative dots */
+        .deco-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .deco-dot.dot-cyan {
+            background: #00bcd4;
+        }
+
+        .deco-dot.dot-orange {
+            background: #ff9800;
+        }
+
+        .deco-dot.dot-yellow {
+            background: #ffc107;
+        }
+
+        .deco-dot.dot-blue {
+            background: #2196f3;
+        }
+
+        .deco-dot.dot-pink {
+            background: #e91e63;
+        }
+
+        .deco-dot.dot-green {
+            background: #4caf50;
+        }
+
+        .deco-dot.dot-purple {
+            background: #9c27b0;
+        }
+
+        .dot-1 {
+            top: 10%;
+            left: 35%;
+            animation: floatDot 3s ease-in-out infinite;
+        }
+
+        .dot-2 {
+            top: 50%;
+            left: 5%;
+            animation: floatDot 4s ease-in-out infinite 0.5s;
+        }
+
+        .dot-3 {
+            bottom: 20%;
+            right: 25%;
+            animation: floatDot 3.5s ease-in-out infinite 1s;
+        }
+
+        .dot-4 {
+            top: 60%;
+            right: 8%;
+            animation: floatDot 4.5s ease-in-out infinite 1.5s;
+        }
+
+        .dot-5 {
+            top: 15%;
+            right: 15%;
+            animation: floatDot 3.2s ease-in-out infinite 0.3s;
+        }
+
+        .dot-6 {
+            bottom: 35%;
+            left: 12%;
+            animation: floatDot 3.8s ease-in-out infinite 0.8s;
+        }
+
+        .dot-7 {
+            top: 75%;
+            right: 30%;
+            animation: floatDot 4.2s ease-in-out infinite 1.2s;
+        }
+
+        @keyframes floatDot {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* --- Stats Badges --- */
+        .stats-badges {
+            position: absolute;
+            top: 5%;
+            left: 25%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            z-index: 10;
+        }
+
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #333;
+            white-space: nowrap;
+            animation: slideInRight 0.6s ease-out both;
+        }
+
+        .stat-badge:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .stat-badge:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stat-badge .badge-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .badge-icon.bg-teal {
+            background: linear-gradient(135deg, #00bcd4, #009688);
+        }
+
+        .badge-icon.bg-orange {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+
+        .badge-icon.bg-green {
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+        }
+
+        .stat-badge .border-left-accent {
+            border-left: 3px solid #4caf50;
+            padding-left: 0.5rem;
+        }
+
+        /* --- Hero Right Main Image --- */
+        .hero-right {
+            position: relative;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-single-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 550px;
+            z-index: 5;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-image-blob-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(0, 198, 255, 0.05) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: blobAnimate 12s ease-in-out infinite;
+            z-index: -1;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes blobAnimate {
+
+            0%,
+            100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+
+            33% {
+                border-radius: 70% 30% 50% 50% / 50% 30% 70% 50%;
+            }
+
+            66% {
+                border-radius: 50% 50% 30% 70% / 30% 70% 50% 70%;
+            }
+        }
+
+        .hero-main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.12));
+            z-index: 2;
+        }
+
+        /* --- Floating Cards for Single Image Layout --- */
+        .stats-card-new {
+            position: absolute;
+            top: 15%;
+            left: -5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem 1.2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .stat-item-new {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0b121c;
+            line-height: 1;
+        }
+
+        .stat-text {
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .google-review-card-new {
+            position: absolute;
+            bottom: 12%;
+            right: -2%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1.2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            animation: float 4s ease-in-out infinite 2s;
+        }
+
+        .g-logo-new {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #555;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .g-logo-new i {
+            color: #4285f4;
+            font-size: 1.1rem;
+        }
+
+        .review-score-new {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0b121c;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .stars-new {
+            color: #ffc107;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Decor Shapes */
+        .hero-deco-ring {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(13, 110, 253, 0.1);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           COURSE CATEGORIES BAR
+           ============================================================ */
+        .course-categories-bar {
+            background: #fff;
+            border-top: 1px solid #eee;
+            padding: 1.5rem 0;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .course-categories-bar::before,
+        .course-categories-bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 150px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .course-categories-bar::before {
+            left: 0;
+            background: linear-gradient(to right, #fff, transparent);
+        }
+
+        .course-categories-bar::after {
+            right: 0;
+            background: linear-gradient(to left, #fff, transparent);
+        }
+
+        .categories-grid {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: nowrap;
+            width: max-content;
+            animation: scroll-categories 30s linear infinite;
+        }
+
+        .categories-grid:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-categories {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: #333;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .category-item:hover {
+            background: #f0f7ff;
+            color: #0d6efd;
+            transform: translateY(-2px);
+        }
+
+        .category-item .cat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .cat-icon.cloud {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .cat-icon.data-sci {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .cat-icon.cyber {
+            background: #fce4ec;
+            color: #c62828;
+        }
+
+        .cat-icon.ml {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .cat-icon.dm {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .cat-icon.fullstack {
+            background: #e0f2f1;
+            color: #00695c;
+        }
+
+        .cat-icon.ai {
+            background: #ede7f6;
+            color: #4527a0;
+        }
+
+        .category-item span {
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        /* ============================================================
+           POPULAR COURSES SECTION
+           ============================================================ */
+        .popular-courses {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .course-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            border: 1px solid #e5e9f0;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0d6efd, #00c6ff);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+            border-color: rgba(13, 110, 253, 0.15);
+        }
+
+        .course-card:hover::before {
+            opacity: 1;
+        }
+
+        .course-card .course-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .course-icon.ci-blue {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #1565c0;
+        }
+
+        .course-icon.ci-green {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #2e7d32;
+        }
+
+        .course-icon.ci-purple {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            color: #7b1fa2;
+        }
+
+        .course-icon.ci-orange {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            color: #e65100;
+        }
+
+        .course-icon.ci-red {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            color: #c62828;
+        }
+
+        .course-icon.ci-teal {
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            color: #00695c;
+        }
+
+        .course-card h3 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #0b121c;
+            margin-bottom: 0.6rem;
+        }
+
+        .course-card p {
+            font-size: 0.92rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+
+        .course-card .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .course-card .duration-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .course-card .card-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0d6efd;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: gap 0.3s ease;
+        }
+
+        .course-card .card-link:hover {
+            gap: 0.6rem;
+        }
+
+        /* ============================================================
+           WHY CHOOSE US (HOME)
+           ============================================================ */
+        .home-why-choose {
+            padding: 5rem 0;
+            background: #fff;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-radius: 18px;
+            border: 1px solid #eee;
+            transition: all 0.35s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+            border-color: rgba(13, 110, 253, 0.15);
+        }
+
+        .why-card .why-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            margin: 0 auto 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #1565c0;
+        }
+
+        .why-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0b121c;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           HOME STATS SECTION
+           ============================================================ */
+        .home-stats {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #0b121c, #1a2a44);
+        }
+
+        .home-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .home-stat-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            min-width: auto !important;
+            max-width: none !important;
+        }
+
+        .home-stat-card:hover {
+            transform: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .home-stat-card h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff !important;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.5px;
+        }
+
+        .home-stat-card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.65) !important;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-left {
+                padding-right: 0;
+            }
+
+            .hero-left .hero-description {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-right {
+                display: none;
+            }
+
+            .home-hero {
+                min-height: auto;
+                padding: 4rem 0 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-left h1 {
+                font-size: 2.2rem;
+            }
+
+            .categories-grid {
+                justify-content: center;
+            }
+
+            .home-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-left h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-enroll,
+            .btn-know-more {
+                justify-content: center;
+            }
+
+            .home-stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <div class="contact-info">
+                    <span>For Whatsapp & Call : +91 8799488096</span>
+                </div>
+                <div class="course-info">
+                    <span>Digital Marketing Course in Bangalore</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">IETM Level 4</a></li>
+                        <li><a href="#">CBT Development</a></li>
+                        <li><a href="#">AR/VR Solutions</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Internships <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="embedded-systems.html">Embedded Systems</a></li>
+                        <li><a href="iot-internship.html">IoT Internship</a></li>
+                        <li><a href="vlsi-internship.html">VLSI Internship</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">All Courses <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html">Agentic AI</a></li>
+                        <li><a href="data-analytics.html">Data Analytics</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="data-science.html">Data Science</a></li>
+                        <li><a href="machine-learning.html">Machine Learning</a></li>
+                        <li><a href="python-fullstack.html">Python Fullstack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Gallery</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-navy">Register Now</a>
+                <a href="#" class="btn btn-navy">Login</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============ HERO SECTION ============ -->
+        <section class="home-hero" id="home-hero">
+            <div class="container">
+                <div class="hero-layout">
+                    <!-- Left Column -->
+                    <div class="hero-left">
+                        <div class="hero-badge fade-in">Learn Today. Lead Tomorrow.</div>
+
+                        <h1 class="fade-in-up">
+                            FUTURE-READY COURSES<br>
+                            FOR STUDENTS &amp;<br>
+                            PROFESSIONALS
+                        </h1>
+
+                        <p class="hero-description fade-in-up delay-1">
+                            Upgrade your skills with industry-focused courses designed for students
+                            and working professionals. From Cyber Security to Digital Technologies,
+                            our hands-on training programs help you build real-world expertise,
+                            boost confidence, and accelerate your career growth.
+                        </p>
+
+                        <div class="hero-buttons fade-in-up delay-2">
+                            <a href="#courses" class="btn-enroll">Enroll Now <i
+                                    class="fa-solid fa-arrow-right-to-bracket"></i></a>
+                            <a href="#why-choose" class="btn-know-more">Know More <span class="play-icon"><i
+                                        class="fa-solid fa-play"></i></span></a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="hero-right">
+                        <!-- Background Glow & Rings -->
+                        <div class="hero-deco-ring"></div>
+
+
+                        <!-- Main Single Student Image -->
+                        <div class="hero-image-single-container">
+                            <div class="hero-image-blob-bg"></div>
+                            <img src="assets/Hero 1.png" alt="Student" class="hero-main-img">
+                        </div>
+
+
+                        <!-- Decor Dots -->
+                        <div class="deco-dot dot-cyan dot-1"></div>
+                        <div class="deco-dot dot-orange dot-2"></div>
+                        <div class="deco-dot dot-yellow dot-3"></div>
+                        <div class="deco-dot dot-purple dot-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="course-categories-bar">
+            <div class="categories-grid">
+                <!-- Original Items -->
+                <a href="#" class="category-item">
+                    <div class="cat-icon cloud"><i class="fa-solid fa-cloud"></i></div>
+                    <span>Cloud Computing</span>
+                </a>
+                <a href="data-science.html" class="category-item">
+                    <div class="cat-icon data-sci"><i class="fa-solid fa-database"></i></div>
+                    <span>Data Science</span>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="cat-icon cyber"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span>Cyber Security</span>
+                </a>
+                <a href="machine-learning.html" class="category-item">
+                    <div class="cat-icon ml"><i class="fa-solid fa-brain"></i></div>
+                    <span>Machine Learning</span>
+                </a>
+                <a href="digital-marketing.html" class="category-item">
+                    <div class="cat-icon dm"><i class="fa-solid fa-bullhorn"></i></div>
+                    <span>Digital Marketing</span>
+                </a>
+                <a href="python-fullstack.html" class="category-item">
+                    <div class="cat-icon fullstack"><i class="fa-solid fa-layer-group"></i></div>
+                    <span>Full Stack Development</span>
+                </a>
+                <a href="agentic-ai.html" class="category-item">
+                    <div class="cat-icon ai"><i class="fa-solid fa-robot"></i></div>
+                    <span>Agentic AI</span>
+                </a>
+
+                <!-- Duplicated for Seamless Loop -->
+                <a href="#" class="category-item">
+                    <div class="cat-icon cloud"><i class="fa-solid fa-cloud"></i></div>
+                    <span>Cloud Computing</span>
+                </a>
+                <a href="data-science.html" class="category-item">
+                    <div class="cat-icon data-sci"><i class="fa-solid fa-database"></i></div>
+                    <span>Data Science</span>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="cat-icon cyber"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span>Cyber Security</span>
+                </a>
+                <a href="machine-learning.html" class="category-item">
+                    <div class="cat-icon ml"><i class="fa-solid fa-brain"></i></div>
+                    <span>Machine Learning</span>
+                </a>
+                <a href="digital-marketing.html" class="category-item">
+                    <div class="cat-icon dm"><i class="fa-solid fa-bullhorn"></i></div>
+                    <span>Digital Marketing</span>
+                </a>
+                <a href="python-fullstack.html" class="category-item">
+                    <div class="cat-icon fullstack"><i class="fa-solid fa-layer-group"></i></div>
+                    <span>Full Stack Development</span>
+                </a>
+                <a href="agentic-ai.html" class="category-item">
+                    <div class="cat-icon ai"><i class="fa-solid fa-robot"></i></div>
+                    <span>Agentic AI</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============ POPULAR COURSES ============ -->
+        <section class="popular-courses" id="courses">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Popular Courses</h2>
+                    <p>Industry-relevant programs designed to accelerate your career in technology and digital skills.
+                    </p>
+                </div>
+
+                <div class="courses-grid">
+                    <div class="course-card fade-in-up">
+                        <div class="course-icon ci-purple"><i class="fa-solid fa-robot"></i></div>
+                        <h3>Agentic AI Engineering</h3>
+                        <p>Build autonomous agents, master state management with LangGraph, and deploy production-ready
+                            AI systems.</p>
+                        <div class="card-footer">
+                            <span class="duration-badge"><i class="fa-regular fa-clock"></i> 40-45 days</span>
+                            <a href="agentic-ai.html" class="card-link">Learn More <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="course-card fade-in-up">
+                        <div class="course-icon ci-blue"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Data Analytics</h3>
+                        <p>Master data visualization, statistical analysis, and business intelligence tools used by top
+                            companies.</p>
+                        <div class="card-footer">
+                            <span class="duration-badge"><i class="fa-regular fa-clock"></i> 40-45 days</span>
+                            <a href="data-analytics.html" class="card-link">Learn More <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="course-card fade-in-up">
+                        <div class="course-icon ci-green"><i class="fa-solid fa-flask"></i></div>
+                        <h3>Data Science</h3>
+                        <p>Dive deep into machine learning, statistical modeling, and predictive analytics with Python
+                            and R.</p>
+                        <div class="card-footer">
+                            <span class="duration-badge"><i class="fa-regular fa-clock"></i> 40-45 days</span>
+                            <a href="data-science.html" class="card-link">Learn More <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="course-card fade-in-up">
+                        <div class="course-icon ci-orange"><i class="fa-solid fa-bullhorn"></i></div>
+                        <h3>Digital Marketing</h3>
+                        <p>Learn SEO, social media marketing, PPC advertising, and content strategy for real business
+                            growth.</p>
+                        <div class="card-footer">
+                            <span class="duration-badge"><i class="fa-regular fa-clock"></i> 40-45 days</span>
+                            <a href="digital-marketing.html" class="card-link">Learn More <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="course-card fade-in-up">
+                        <div class="course-icon ci-teal"><i class="fa-solid fa-brain"></i></div>
+                        <h3>Machine Learning</h3>
+                        <p>Build ML models from scratch, understand algorithms, and deploy intelligent solutions at
+                            scale.</p>
+                        <div class="card-footer">
+                            <span class="duration-badge"><i class="fa-regular fa-clock"></i> 40-45 days</span>
+                            <a href="machine-learning.html" class="card-link">Learn More <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="course-card fade-in-up">
+                        <div class="course-icon ci-red"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Embedded Systems</h3>
+                        <p>Master microcontroller programming, real-time operating systems, and hardware-software
+                            integration.</p>
+                        <div class="card-footer">
+                            <span class="duration-badge"><i class="fa-regular fa-clock"></i> 40-45 days</span>
+                            <a href="embedded-systems.html" class="card-link">Learn More <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="course-card fade-in-up">
+                        <div class="course-icon ci-blue"><i class="fa-solid fa-layer-group"></i></div>
+                        <h3>Python Full Stack</h3>
+                        <p>Build end-to-end web applications using Python, Django, and modern frontend technologies in 3
+                            months.</p>
+                        <div class="card-footer">
+                            <span class="duration-badge"><i class="fa-regular fa-clock"></i> 3 Months</span>
+                            <a href="python-fullstack.html" class="card-link">Learn More <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ WHY CHOOSE US ============ -->
+        <section class="home-why-choose" id="why-choose">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Why Students Choose Us</h2>
+                    <p>We go beyond traditional learning to offer a truly transformative experience.</p>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-card fade-in-up">
+                        <div class="why-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h3>Expert Instructors</h3>
+                        <p>Learn from industry professionals with years of real-world experience in their domains.</p>
+                    </div>
+                    <div class="why-card fade-in-up">
+                        <div class="why-icon"
+                            style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #e65100;">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3>Hands-On Projects</h3>
+                        <p>Work on real-world projects to build a portfolio that showcases your practical skills.</p>
+                    </div>
+                    <div class="why-card fade-in-up">
+                        <div class="why-icon"
+                            style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #2e7d32;">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h3>Industry Certification</h3>
+                        <p>Earn globally recognized certifications that validate your expertise and boost your resume.
+                        </p>
+                    </div>
+                    <div class="why-card fade-in-up">
+                        <div class="why-icon"
+                            style="background: linear-gradient(135deg, #f3e5f5, #e1bee7); color: #7b1fa2;">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3>Placement Support</h3>
+                        <p>Dedicated career guidance, resume building, and interview preparation sessions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TRUST STATS ============ -->
+        <section class="home-stats">
+            <div class="container">
+                <div class="home-stats-grid">
+                    <div class="home-stat-card stat-card fade-in-up">
+                        <h2>50+</h2>
+                        <p>Courses Offered</p>
+                    </div>
+                    <div class="home-stat-card stat-card fade-in-up">
+                        <h2>500+</h2>
+                        <p>Students Trained</p>
+                    </div>
+                    <div class="home-stat-card stat-card fade-in-up">
+                        <h2>4.9/5</h2>
+                        <p>Google Reviews</p>
+                    </div>
+                    <div class="home-stat-card stat-card fade-in-up">
+                        <h2>100+</h2>
+                        <p>Projects Completed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FINAL CTA ============ -->
+        <section class="final-cta">
+            <div class="container text-center fade-in-up">
+                <span class="cta-label">START YOUR JOURNEY TODAY</span>
+                <h2>Be future ready, start learning</h2>
+                <a href="#courses" class="btn btn-primary btn-large cta-enroll-btn">Explore Courses</a>
+            </div>
+        </section>
+
+        <!-- ============ COMPLIANCES ============ -->
+        <section class="compliances-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Our Compliances</h2>
+                </div>
+
+                <div class="compliances-wrapper fade-in-up">
+                    <div class="compliances-container">
+                        <div class="cert-grid">
+                            <div class="cert-item"><img src="assets/1.png" alt="CMMI Level 3 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/2.png" alt="ISO/IEC 20000 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/3.png" alt="ISO/IEC 27001 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/4.png" alt="ISO 9001 Compliance Certificate"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-pattern-overlay"></div>
+
+            <div class="request-bar">
+                <div class="container bar-content">
+                    <a href="https://wa.me/918799488096" class="btn-request">Request a Call Back</a>
+                    <div class="back-to-top" id="backToTop">
+                        <i class="fa-solid fa-angles-up"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-bg"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col company-info">
+                <div class="footer-logo">
+                    <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+                </div>
+                <p class="address">
+                    227, Axisbank Building, 4th Floor, 2nd Cross<br>
+                    Rd, Neeladri Nagar, Electronic City Phase I,<br>
+                    Bengaluru, Karnataka 560100
+                </p>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3>Quick Contact</h3>
+                <div class="contact-card">
+                    <div class="contact-text">
+                        <span class="contact-label">Talk to Our Expert !!</span>
+                        <span class="phone-number">(+91) 8799488096</span>
+                    </div>
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-col footer-links">
+                <h3>Internships</h3>
+                <ul>
+                    <li><a href="data-analytics.html"><i class="fa-solid fa-chevron-right"></i> Data Analytics</a></li>
+                    <li><a href="embedded-systems.html"><i class="fa-solid fa-chevron-right"></i> Embedded Systems</a>
+                    </li>
+                    <li><a href="iot-internship.html"><i class="fa-solid fa-chevron-right"></i> IoT Internship</a></li>
+                    <li><a href="vlsi-internship.html"><i class="fa-solid fa-chevron-right"></i> VLSI Internship</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/scroll-animations.js"></script>
+</body>
+
+</html>

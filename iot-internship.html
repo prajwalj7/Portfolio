@@ -1,0 +1,2018 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT & Smart Systems Internship Training | 40 Days Program</title>
+    <meta name="description"
+        content="Join our 40 days IoT internship. Master ESP32, MQTT, Cloud Computing, and Smart Automation with hands-on labs.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts: Montserrat & Open Sans -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FFC107;
+            --primary-hover: #E5AC00;
+            --bg-dark: #0A0E17;
+            --navy-blue: #0A0C2B;
+            --card-bg: rgba(26, 34, 52, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-white: #FFFFFF;
+            --text-gray: #B0B8C4;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Utilities --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-white);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-white);
+            transform: translateY(-3px);
+        }
+
+        .btn-navy {
+            background-color: #0A0C2B;
+            color: var(--text-white);
+            padding: 0.7rem 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-navy:hover {
+            background-color: #12164A;
+            transform: translateY(-2px);
+        }
+
+        .btn-navy-outline {
+            background-color: transparent;
+            color: #0A0C2B;
+            border: 2px solid #0A0C2B;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-navy-outline:hover {
+            background-color: #0A0C2B;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background-color: var(--navy-blue);
+            padding: 0.4rem 0;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #0A0C2B;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 1rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li a {
+            padding: 0.75rem 1.5rem;
+            color: #555 !important;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .nav-buttons .btn {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-buttons .btn-navy:first-child {
+            padding-left: 1.8rem;
+            padding-right: 1.8rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            padding: 6rem 0 8rem;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(100% 100% at 0% 0%, #0D1B3E 0%, #030712 100%);
+        }
+
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+        }
+
+        /* Rotating circles */
+        .hero-background::after,
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .hero-background::after {
+            width: 600px;
+            height: 600px;
+            animation: rotate 60s linear infinite;
+        }
+
+        .hero-background::before {
+            width: 850px;
+            height: 850px;
+            animation: rotate 90s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translateY(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-50%) rotate(360deg);
+            }
+        }
+
+        .ai-watermark {
+            position: absolute;
+            bottom: 5%;
+            right: 10%;
+            font-size: 30rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .glow-effect {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.05) 0%, transparent 70%);
+            filter: blur(50px);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .badge span {
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary-color);
+        }
+
+        .description {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            min-width: 320px;
+            transition: var(--transition);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        .icon-box i {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .info-text h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-text p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Curriculum Roadmap --- */
+        .curriculum-roadmap {
+            background-color: #fff;
+            padding: 8rem 0;
+        }
+
+        .roadmap-container {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .roadmap-grid {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .roadmap-cta {
+            flex: 0 0 420px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .roadmap-card {
+            background: #fff;
+            border: 1px solid #E9ECEF;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .roadmap-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .roadmap-title-area {
+            flex: 1;
+        }
+
+        .roadmap-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--navy-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+
+        .week-label {
+            display: block;
+            color: #0d6efd;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .roadmap-title-area h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #000;
+        }
+
+        .module-desc {
+            color: #6c757d;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .roadmap-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .roadmap-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .roadmap-list li i {
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+
+        /* --- CTA Card within Roadmap --- */
+        .cta-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E9ECEF;
+            color: #333;
+        }
+
+        .cta-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .timer-item {
+            text-align: center;
+        }
+
+        .timer-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .timer-box {
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0d6efd;
+            border-radius: 12px;
+        }
+
+        /* Inquiry Form */
+        .inquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #E9ECEF;
+            background: #F8F9FA;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0d6efd;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+
+        .phone-input-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            border-radius: 10px;
+            padding: 0 0.8rem;
+        }
+
+        .country-code {
+            border: none;
+            background: none;
+            padding: 0.9rem 0;
+            width: 50px;
+            font-weight: 600;
+        }
+
+        .phone-input-group span {
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .phone-input-group input {
+            border: none;
+            background: none;
+            padding: 0.9rem 0;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-group>span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .radio-items {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #007bff;
+        }
+
+        .btn-advisor {
+            background-color: #0d6efd;
+            color: #fff;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-advisor:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .roadmap-container {
+                flex-direction: column;
+            }
+
+            .roadmap-cta {
+                flex: none;
+                width: 100%;
+                position: static;
+            }
+
+            .cta-card {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 5rem 0;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .info-card {
+                flex: none;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .roadmap-list {
+                grid-template-columns: 1fr;
+            }
+
+            .roadmap-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        /* --- Tech Stack --- */
+        .tech-stack-container {
+            background-color: #1a3ab2;
+            padding: 4rem;
+            border-radius: 24px;
+            margin-top: 6rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .tech-stack-container h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .tech-pill {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tech-pill:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* --- Responsive Roadmap --- */
+        @media (max-width: 768px) {
+            .tech-stack-container {
+                padding: 2rem;
+            }
+        }
+
+        /* --- Why Choose Section --- */
+        .why-choose {
+            background: radial-gradient(circle at 50% 50%, #1e4bd6 0%, #0d2a8c 100%);
+            padding: 8rem 0;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-white {
+            color: #fff !important;
+        }
+
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        .choose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .choose-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            transition: var(--transition);
+        }
+
+        .choose-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .choose-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #000;
+            font-size: 1.3rem;
+        }
+
+        .choose-icon i {
+            font-size: 1.6rem;
+        }
+
+        .choose-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .choose-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-section {
+            background: #f8f9fa;
+            padding: 8rem 0;
+        }
+
+        .pricing-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .popular-badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .popular-badge span {
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .original-price-tag {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .payment-note {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pricing-list li {
+            padding: 0.75rem 0;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-list li i {
+            color: #0d6efd;
+            font-size: 1.1rem;
+        }
+
+        .btn-pricing {
+            background: linear-gradient(135deg, #FFC107, #E5AC00);
+            color: #000;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .btn-pricing:hover {
+            background: linear-gradient(135deg, #E5AC00, #FFC107);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.4);
+        }
+
+        .cohort-info {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* --- Trust Stats --- */
+        .trust-stats {
+            background: #fff;
+            padding: 6rem 0;
+        }
+
+        .stats-wrapper {
+            display: flex;
+            justify-content: space-around;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* --- Final CTA --- */
+        .final-cta {
+            background: linear-gradient(135deg, #0A0E17, #1a3ab2);
+            padding: 8rem 0;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .final-cta h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .btn-large {
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+        }
+
+        .cta-enroll-btn {
+            background: #fff;
+            color: #333;
+            border: 2px solid #fff;
+            font-weight: 700;
+        }
+
+        .cta-enroll-btn:hover {
+            background: #0A0C2B;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- Compliances --- */
+        .compliances-section {
+            background: #fff;
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            max-width: 850px;
+            margin: 0 auto 5rem;
+        }
+
+        .compliances-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .compliances-container {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .cert-item {
+            text-align: center;
+        }
+
+        .cert-item img {
+            max-width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .cert-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- Request Bar --- */
+        .request-bar {
+            background: #0A0C2B;
+            padding: 1rem 0;
+        }
+
+        .bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-request {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-request:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+        }
+
+        .back-to-top {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        .wave-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(90deg, #0A0C2B, #1a3ab2);
+            opacity: 0.8;
+        }
+
+        .tech-pattern-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 50%),
+                linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 50%);
+            background-size: 100px 100px, 100px 100px;
+            opacity: 0.03;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .choose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 5rem 0;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .info-card {
+                flex: none;
+                width: 100%;
+            }
+
+            .choose-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    // In a real app, we'd toggle a class on nav-links
+                    // and have CSS handle the mobile menu display.
+                    alert('Mobile menu toggled!');
+                });
+            }
+
+            // Smooth reveal for animations
+            const faders = document.querySelectorAll('.fade-in-up');
+
+            const appearOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                // Many are already triggered by CSS animation, 
+                // but this is good for scroll-based reveals if needed.
+                appearOnScroll.observe(fader);
+            });
+
+            // Button interactions
+            const enrollBtn = document.querySelector('.btn-primary');
+            const downloadBtn = document.querySelector('.btn-secondary');
+
+            if (enrollBtn) {
+                enrollBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Enroll Now clicked');
+                    // Add a ripple effect or transition
+                    enrollBtn.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        enrollBtn.style.transform = '';
+                        alert('Thank you for your interest! Redirecting to enrollment page...');
+                    }, 200);
+                });
+            }
+
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Download Syllabus clicked');
+                    alert('Downloading syllabus... Please wait.');
+                });
+            }
+
+            // Scroll effect for header
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.padding = '0.5rem 0';
+                    header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+                } else {
+                    header.style.padding = '1rem 0';
+                    header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                }
+            });
+
+            // FAQ Accordion Toggle
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                if (question) {
+                    question.addEventListener('click', () => {
+                        const isActive = item.classList.contains('active');
+                        
+                        // Close all other items
+                        faqItems.forEach(i => i.classList.remove('active'));
+                        
+                        // Toggle current item
+                        if (!isActive) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+
+            // Back to Top Functionality
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Countdown Timer Logic
+            function updateCountdown() {
+                const targetDate = new Date("February 26, 2026 23:59:59").getTime();
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    document.getElementById("days").innerText = String(days).padStart(2, '0');
+                    document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                    document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                    document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+                } else {
+                    // If countdown is finished
+                    document.getElementById("days").innerText = "00";
+                    document.getElementById("hours").innerText = "00";
+                    document.getElementById("minutes").innerText = "00";
+                    document.getElementById("seconds").innerText = "00";
+                }
+            }
+
+            // Initial call and set interval
+            if (document.getElementById("days")) {
+                setInterval(updateCountdown, 1000);
+                updateCountdown();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <div class="contact-info">
+                    <span>For Whatsapp & Call : +91 8799488096</span>
+                </div>
+                <div class="course-info">
+                    <span>IoT Internship in Bangalore</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">IETM Level 4</a></li>
+                        <li><a href="#">CBT Development</a></li>
+                        <li><a href="#">AR/VR Solutions</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Internships <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html">AI Internship</a></li>
+                        <li><a href="embedded-systems.html">Embedded Systems</a></li>
+                        <li><a href="iot-internship.html" class="active">IoT Internship</a></li>
+                        <li><a href="vlsi-internship.html">VLSI Internship</a></li>
+                        <li><a href="python-fullstack.html">Python Full Stack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">All Courses <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agentic-ai.html">Agentic AI</a></li>
+                        <li><a href="data-analytics.html">Data Analytics</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="data-science.html">Data Science</a></li>
+                        <li><a href="machine-learning.html">Machine Learning</a></li>
+                        <li><a href="python-fullstack.html">Python Fullstack</a></li>
+                        <li><a href="core-java.html">Core Java</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Gallery</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-navy">Register Now</a>
+                <a href="#" class="btn btn-navy">Login</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-background es-hero-bg">
+                <div class="circuit-pattern"></div>
+                <div class="glow-effect"></div>
+                <div class="ai-watermark">IOT</div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="badge fade-in">
+                    <span>40 Days Intensive Internship</span>
+                </div>
+
+                <h1 class="fade-in-up">
+                    Master <span class="highlight">Internet of Things</span> <br>
+                    & Smart Automation
+                </h1>
+
+                <p class="description fade-in-up delay-1">
+                    Connect the physical world to the digital realm. Master ESP32, NodeMCU, MQTT protocols, Cloud
+                    dashboards, and real-time data monitoring with industry-standard IoT kits.
+                </p>
+
+                <div class="cta-group fade-in-up delay-2">
+                    <a href="#" class="btn btn-primary">Join Internship <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="info-cards fade-in-up delay-3">
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>40 Days Duration</h3>
+                            <p>Practical Lab-Based Training</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>IoT Certification</h3>
+                            <p>Internship Certificate</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Cloud Connect</h3>
+                            <p>Live Projects on AWS/ThingSpeak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="unique-features">
+            <div class="container">
+                <!-- Stats Bar -->
+                <div class="stats-bar fade-in-up">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-server"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Cloud Focus</p>
+                            <h4 class="stat-value">AWS & Azure IoT</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-regular fa-calendar"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Batch Frequency</p>
+                            <h4 class="stat-value">Twice Monthly</h4>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+                        <div class="stat-text">
+                            <p class="stat-label">Connectivity</p>
+                            <h4 class="stat-value">MQTT, HTTP, LoRa</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Heading -->
+                <div class="section-header text-center fade-in-up">
+                    <h2>IoT Internship Highlights</h2>
+                    <p>Unlock the power of connected devices. From sensor data acquisition to cloud processing and
+                        interactive dashboarding, we cover the entire IoT ecosystem.</p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png"
+                                alt="Wireless"></div>
+                        <h3>Wireless Excellence</h3>
+                        <p>Master Wi-Fi, Bluetooth (BLE), and Zigbee protocols for seamless device communication.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/8044/8044199.png"
+                                alt="Cloud"></div>
+                        <h3>Cloud Integration</h3>
+                        <p>Deploy live web dashboards using AWS IoT Core, Adafruit IO, and ThingSpeak.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/3090/3090114.png"
+                                alt="Sensors"></div>
+                        <h3>Smart Sensing</h3>
+                        <p>Interface DHT, Ultrasonic, IR, and Gas sensors to build environment monitoring systems.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/1055/1055644.png"
+                                alt="Protocols"></div>
+                        <h3>MQTT Protocol</h3>
+                        <p>Deep dive into publish/subscribe architecture for low-latency M2M communication.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/2821/2821637.png"
+                                alt="Automation"></div>
+                        <h3>Home Automation</h3>
+                        <p>Build Alexa/Google Assistant controlled devices using voice-integration APIs.</p>
+                    </div>
+                    <div class="feature-card fade-in-up">
+                        <div class="feature-icon"><img src="https://cdn-icons-png.flaticon.com/512/1087/1087815.png"
+                                alt="Security"></div>
+                        <h3>IoT Security</h3>
+                        <p>Learn to secure your devices with TLS encryption and secure authentication tokens.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="what-is-da">
+            <div class="container">
+                <h2 class="text-center section-main-title">IoT Ecosystem Evolution</h2>
+
+                <div class="da-dual-layout">
+                    <!-- Left Side: Text + Large Image -->
+                    <div class="da-left-panel fade-in-up">
+                        <h3>Connecting the Unconnected</h3>
+                        <p>Internet of Things is not just about sensors; it's about the convergence of electronics,
+                            networking, and data science. Our internship provides hands-on exposure to NodeMCU and ESP32
+                            development kits, teaching you how to build scalable "Smart Objects" that talk to the cloud.
+                        </p>
+
+                        <div class="da-image-showcase">
+                            <img src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&q=80&w=1000"
+                                alt="IoT Smart City Technology">
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Vertical List of Cards -->
+                    <div class="da-right-panel fade-in-up delay-1">
+                        <h3>IoT Learning Verticals</h3>
+                        <div class="da-cards-stack">
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-1">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Edge Computing</h4>
+                                    <p>Processing data locally on microcontrollers like ESP32 before cloud upload.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-2">
+                                    <i class="fa-solid fa-cloud"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>PaaS Integration</h4>
+                                    <p>Setting up IoT Platforms-as-a-Service for data logging and remote control.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-3">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>App Development</h4>
+                                    <p>Building mobile apps to monitor sensors and trigger actuators remotely.</p>
+                                </div>
+                            </div>
+
+                            <div class="da-service-card">
+                                <div class="da-service-icon icon-4">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div class="da-service-info">
+                                    <h4>Encryption Standards</h4>
+                                    <p>Implementing HTTPS and SSL certificates for secure device-to-server links.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="curriculum-roadmap">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>IoT Mastery Roadmap</h2>
+                    <p>From breadboarding to global cloud connectivity in 40 intensive days.</p>
+                </div>
+
+                <div class="roadmap-container">
+                    <div class="roadmap-grid">
+                        <!-- Phase 1 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 1</span>
+                                    <h3>Hardware Foundations & NodeMCU</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Setting up the development environment and mastering basic sensor
+                                interfacing.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Intro to IoT & ESP8266/NodeMCU</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Arduino IDE Setup & GPIO Control</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Digital & Analog Sensor Reading</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Actuators: Relays, Motors & Buzzers</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-wifi"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 2</span>
+                                    <h3>Connectivity & Communication</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Enabling devices to talk to each other and the local network.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Wi-Fi Station & Access Point Modes</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Setting up a Web Server on Localhost</li>
+                                <li><i class="fa-regular fa-circle-check"></i> BLE (Bluetooth Low Energy) Basics</li>
+                                <li><i class="fa-regular fa-circle-check"></i> JSON Data Parsing & Formatting</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 3</span>
+                                    <h3>Cloud Platforms & MQTT</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Scalable internet connectivity using professional IoT brokers.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Deep dive into MQTT Broking (HiveMQ)</li>
+                                <li><i class="fa-regular fa-circle-check"></i> ThingSpeak & Adafruit IO Integration</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Real-time Dashboard Design</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Webhooks & SMS/Email Notifications</li>
+                            </ul>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="roadmap-card fade-in-up">
+                            <div class="roadmap-header">
+                                <div class="roadmap-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                                <div class="roadmap-title-area">
+                                    <span class="week-label">Phase 4</span>
+                                    <h3>Capstone Smart Project</h3>
+                                </div>
+                            </div>
+                            <p class="module-desc">Building an end-to-end commercial grade smart system.</p>
+                            <ul class="roadmap-list">
+                                <li><i class="fa-regular fa-circle-check"></i> Designing your Smart IoT Product</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Mobile App Control (Blynk/MIT App Inv)
+                                </li>
+                                <li><i class="fa-regular fa-circle-check"></i> Smart Home or Industrial Case Study</li>
+                                <li><i class="fa-regular fa-circle-check"></i> Prototype Testing & Certification</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-cta fade-in-up">
+                        <div class="cta-card">
+                            <h2>Slots Opening for March Batch</h2>
+
+                            <div class="countdown-container" id="countdown">
+                                <div class="timer-item">
+                                    <span class="timer-label">Days</span>
+                                    <div class="timer-box" id="days">08</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Hours</span>
+                                    <div class="timer-box" id="hours">15</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Mins</span>
+                                    <div class="timer-box" id="minutes">30</div>
+                                </div>
+                                <div class="timer-item">
+                                    <span class="timer-label">Secs</span>
+                                    <div class="timer-box" id="seconds">58</div>
+                                </div>
+                            </div>
+
+                            <form class="inquiry-form">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Full Name*" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Email Address*" required>
+                                </div>
+                                <div class="form-group phone-input-group">
+                                    <span>+91</span>
+                                    <input type="tel" placeholder="Phone Number*" required>
+                                </div>
+                                <button type="submit" class="btn-advisor">Apply for IoT Program</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Section -->
+                <div class="tech-stack-container fade-in-up">
+                    <h3>IoT Stack You'll Master</h3>
+                    <div class="tech-grid">
+                        <span class="tech-pill">ESP32 & NodeMCU</span>
+                        <span class="tech-pill">MQTT Protocol</span>
+                        <span class="tech-pill">Wi-Fi & BLE</span>
+                        <span class="tech-pill">ThingSpeak</span>
+                        <span class="tech-pill">AWS IoT Core</span>
+                        <span class="tech-pill">Blynk Cloud</span>
+                        <span class="tech-pill">Python for IoT</span>
+                        <span class="tech-pill">Node-RED</span>
+                        <span class="tech-pill">LoRaWAN</span>
+                        <span class="tech-pill">HTTP/REST APIs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-choose">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Why Join IoT Internship?</h2>
+                    <p class="text-white-50">Master the technology that is driving the 4th Industrial Revolution.</p>
+                </div>
+
+                <div class="choose-grid">
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Live IoT Devices</h3>
+                        <p>Get hands-on with live hardware kits during every training session.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-cloud"></i></div>
+                        <h3>Real Cloud Access</h3>
+                        <p>Learn to push data to professional cloud brokers used by top industries.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3>Expert Mentors</h3>
+                        <p>Learn from engineers who have deployed IoT solutions in smart agriculture & energy.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Product Mentality</h3>
+                        <p>Build prototypes that can be pitched as actual smart products to investors.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-certificate"></i></div>
+                        <h3>Global Certification</h3>
+                        <p>Showcase a verified certificate that proves your competency in smart system design.</p>
+                    </div>
+                    <div class="choose-card fade-in-up">
+                        <div class="choose-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Job Assistance</h3>
+                        <p>Placement support for roles like IoT Developer, Smart City Engineer, and Systems Integrator.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hiring-companies-section fade-in-up">
+                    <h3 class="text-center hire-title">Companies Hiring IoT Engineers</h3>
+                    <div class="company-logos">
+                        <div class="company-logo-item"><img src="assets/Microsoft.png" alt="Microsoft"></div>
+                        <div class="company-logo-item"><img src="assets/amazon.png" alt="Amazon"></div>
+                        <div class="company-logo-item"><img src="assets/google.png" alt="Google"></div>
+                        <div class="company-logo-item"><img src="assets/Reliance.png" alt="Reliance"></div>
+                        <div class="company-logo-item"><img src="assets/Jio.jpg" alt="Jio"></div>
+                        <div class="company-logo-item"><img src="assets/tcs.png" alt="TCS"></div>
+                        <div class="company-logo-item"><img src="assets/Accenture.png" alt="Accenture"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Enroll Today. Build Smart Systems.</h2>
+                    <p>Unlock the future of connected intelligence with our professional IoT program.</p>
+                </div>
+
+                <div class="pricing-card fade-in-up">
+                    <div class="popular-badge">
+                        <i class="fa-solid fa-star"></i> Most Popular Package
+                    </div>
+
+                    <div class="pricing-header">
+                        <h3>IoT & Smart Systems Internship</h3>
+                        <div class="price">Rs. 12,000/- <small class="original-price-tag">Rs. 15,000/-</small></div>
+                        <p class="payment-note">Special Discounted Price * 40-Day Internship</p>
+                    </div>
+
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-circle-check"></i> 40-Days Intensive Industrial Training</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Free Mobile App Dev Sessions for IoT</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Unlimited Cloud Broker Access (AWS/Blynk)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Personalized Resume Building</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Internship Certificate + Valid Credential</li>
+                        <li><i class="fa-regular fa-circle-check" style="color:#666;"></i> Hardware Kit Assistance
+                        </li>
+                        <li><i class="fa-solid fa-circle-check"></i> 100% Industry Oriented Projects</li>
+                    </ul>
+
+                    <a href="#" class="btn btn-pricing btn-es">Book Your Seat Now</a>
+
+                    <div class="cohort-info">
+                        <i class="fa-solid fa-calendar-days"></i> New Batch Starts March 10, 2026
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-stats">
+            <div class="container">
+                <div class="stats-wrapper fade-in-up">
+                    <div class="stat-card">
+                        <h2>800+</h2>
+                        <p>IoT Prototypes Built</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>4.8/5</h2>
+                        <p>Lab Satisfaction</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>90%</h2>
+                        <p>Tech Placement Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <div class="container text-center fade-in-up">
+                <span class="cta-label">BUILD THE FUTURE OF CONNECTIVITY</span>
+                <h2>Transform into a Certified IoT Expert.</h2>
+                <a href="#" class="btn btn-primary btn-large cta-enroll-btn">Enroll for IoT Program</a>
+            </div>
+        </section>
+
+        <section class="compliances-section">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="text-white">Our Compliances</h2>
+                </div>
+
+                <div class="compliances-wrapper fade-in-up">
+                    <div class="compliances-container">
+                        <div class="cert-grid">
+                            <div class="cert-item"><img src="assets/1.png" alt="CMMI Level 3 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/2.png" alt="ISO/IEC 20000 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/3.png" alt="ISO/IEC 27001 Compliance Certificate">
+                            </div>
+                            <div class="cert-item"><img src="assets/4.png" alt="ISO 9001 Compliance Certificate"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-pattern-overlay"></div>
+
+            <div class="request-bar">
+                <div class="container bar-content">
+                    <a href="https://wa.me/918799488096" class="btn-request">Request a Call Back</a>
+                    <div class="back-to-top" id="backToTop">
+                        <i class="fa-solid fa-angles-up"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-bg"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col company-info">
+                <div class="footer-logo">
+                    <img src="assets/company-logo.png" alt="Li-Mat Soft Solutions Logo">
+                </div>
+                <p class="address">
+                    227, Axisbank Building, 4th Floor, 2nd Cross<br>
+                    Rd, Neeladri Nagar, Electronic City Phase I,<br>
+                    Bengaluru, Karnataka 560100
+                </p>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3>Quick Contact</h3>
+                <div class="contact-card">
+                    <div class="contact-text">
+                        <span class="contact-label">Talk to Our Expert !!</span>
+                        <span class="phone-number">(+91) 8799488096</span>
+                    </div>
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-col footer-links">
+                <h3>Internships</h3>
+                <ul>
+                    <li><a href="data-analytics.html"><i class="fa-solid fa-chevron-right"></i> Data Analytics</a></li>
+                    <li><a href="embedded-systems.html"><i class="fa-solid fa-chevron-right"></i> Embedded Systems</a>
+                    </li>
+                    <li><a href="iot-internship.html"><i class="fa-solid fa-chevron-right"></i> IoT Internship</a></li>
+                    <li><a href="vlsi-internship.html"><i class="fa-solid fa-chevron-right"></i> VLSI Internship</a>
+                    </li>
+                    <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/scroll-animations.js"></script>
+
+</body>
+
+</html>
